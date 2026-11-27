@@ -1,4 +1,4 @@
-# Shop answers. {names} are filled from data/catalog/policies.yaml, so no rule is typed twice.
+# Shop answers. {names} are filled from configs/policies.yaml, so no rule is typed twice.
 # Questions are split by sentence into train / validation / test.
 passages:
   return_window:

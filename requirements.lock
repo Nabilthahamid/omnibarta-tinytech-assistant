@@ -18,6 +18,7 @@ anyio==4.16.0
     # via
     #   fastapi
     #   httpx
+    #   mlflow-skinny
     #   starlette
 attrs==26.1.0
     # via aiohttp
@@ -29,22 +30,30 @@ bitsandbytes==0.49.2
     # via -r requirements.txt
 bnunicodenormalizer==0.1.7
     # via -r requirements.txt
+cachetools==7.3.4
+    # via mlflow-skinny
 certifi==2026.11.20
     # via
+    #   databricks-sdk
     #   edge-tts
     #   httpcore
     #   httpx
     #   requests
 cffi==2.1.1
-    # via soundfile
+    # via
+    #   cryptography
+    #   soundfile
 charset-normalizer==3.5.3
     # via requests
 click==8.5.1
     # via
     #   jiwer
+    #   mlflow-skinny
     #   uvicorn
 cloudpickle==3.1.3
-    # via joblib
+    # via
+    #   joblib
+    #   mlflow-skinny
 colorama==0.4.6 ; sys_platform == 'win32'
     # via
     #   pytest
@@ -53,14 +62,20 @@ contourpy==1.3.3 ; python_full_version < '3.12'
     # via matplotlib
 contourpy==1.4.0 ; python_full_version >= '3.12'
     # via matplotlib
+cryptography==50.0.2
+    # via google-auth
 ctranslate2==4.9.1
     # via faster-whisper
 cycler==0.12.1
     # via matplotlib
+databricks-sdk==0.171.0
+    # via mlflow-skinny
 edge-tts==7.3.1
     # via -r requirements.txt
 fastapi==0.165.0
-    # via -r requirements.txt
+    # via
+    #   -r requirements.txt
+    #   mlflow-skinny
 faster-whisper==1.2.1
     # via -r requirements.txt
 ffmpeg-python==0.2.0
@@ -84,6 +99,12 @@ fsspec==2026.9.0
     #   torch
 future==1.0.0
     # via ffmpeg-python
+gitdb==4.0.12
+    # via gitpython
+gitpython==3.2.1
+    # via mlflow-skinny
+google-auth==2.63.1
+    # via databricks-sdk
 h11==0.16.0
     # via
     #   httpcore
@@ -107,6 +128,8 @@ idna==3.20
     #   httpx
     #   requests
     #   yarl
+importlib-metadata==10.2.0
+    # via mlflow-skinny
 iniconfig==2.3.1
     # via pytest
 jinja2==3.1.6
@@ -119,9 +142,13 @@ joblib==1.6.0
     #   scikit-learn
 kiwisolver==1.5.1
     # via matplotlib
+lazy-importer==0.1.0 ; python_full_version < '3.15'
+    # via importlib-metadata
 markupsafe==3.0.4
     # via jinja2
 matplotlib==3.11.2
+    # via -r requirements.txt
+mlflow-skinny==3.18.0
     # via -r requirements.txt
 mpmath==1.3.0
     # via sympy
@@ -209,13 +236,24 @@ nvidia-nvtx-cu12==12.6.77 ; sys_platform == 'linux'
 onnxruntime==1.32.0
     # via faster-whisper
 opentelemetry-api==1.45.2
-    # via fastapi
+    # via
+    #   fastapi
+    #   mlflow-skinny
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+opentelemetry-proto==1.45.2
+    # via mlflow-skinny
+opentelemetry-sdk==1.45.2
+    # via mlflow-skinny
+opentelemetry-semantic-conventions==0.66b2
+    # via opentelemetry-sdk
 packaging==26.4
     # via
     #   accelerate
     #   bitsandbytes
     #   huggingface-hub
     #   matplotlib
+    #   mlflow-skinny
     #   onnxruntime
     #   peft
     #   pytest
@@ -236,19 +274,28 @@ propcache==0.5.4
     #   aiohttp
     #   yarl
 protobuf==7.36.2
-    # via onnxruntime
+    # via
+    #   databricks-sdk
+    #   mlflow-skinny
+    #   onnxruntime
+    #   opentelemetry-proto
 psutil==7.2.2
     # via
     #   accelerate
     #   peft
 pyarrow==26.0.1
     # via -r requirements.txt
+pyasn1==0.6.5
+    # via pyasn1-modules
+pyasn1-modules==0.4.2
+    # via google-auth
 pycparser==3.12 ; implementation_name != 'PyPy'
     # via cffi
 pydantic==2.14.4
     # via
     #   -r requirements.txt
     #   fastapi
+    #   mlflow-skinny
 pydantic-core==2.50.5
     # via pydantic
 pygments==2.21.0
@@ -261,14 +308,19 @@ python-dateutil==4.0.0
     # via
     #   matplotlib
     #   pandas
+python-dotenv==1.2.4
+    # via mlflow-skinny
 python-multipart==0.0.34
-    # via -r requirements.txt
+    # via
+    #   -r requirements.txt
+    #   mlflow-skinny
 pyyaml==6.0.4
     # via
     #   -r requirements.txt
     #   accelerate
     #   ctranslate2
     #   huggingface-hub
+    #   mlflow-skinny
     #   peft
     #   transformers
 rapidfuzz==3.14.6
@@ -281,7 +333,9 @@ regex==2026.11.25
     #   transformers
 requests==2.34.2
     # via
+    #   databricks-sdk
     #   huggingface-hub
+    #   mlflow-skinny
     #   transformers
 safetensors==0.8.0
     # via
@@ -303,10 +357,16 @@ sentencepiece==0.2.3
     # via -r requirements.txt
 setuptools==84.2.1 ; python_full_version >= '3.12'
     # via torch
+smmap==5.0.3
+    # via gitdb
 soundfile==0.14.0
     # via -r requirements.txt
+sqlparse==0.6.1
+    # via mlflow-skinny
 starlette==1.10.0
-    # via fastapi
+    # via
+    #   fastapi
+    #   mlflow-skinny
 sympy==1.14.0
     # via torch
 tabulate==0.10.0
@@ -361,7 +421,10 @@ typing-extensions==4.16.0
     #   edge-tts
     #   fastapi
     #   huggingface-hub
+    #   mlflow-skinny
     #   opentelemetry-api
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
     #   pydantic
     #   pydantic-core
     #   soundfile
@@ -377,10 +440,16 @@ tzdata==2026.6
     #   pandas
     #   python-dateutil
 urllib3==2.8.0
-    # via requests
+    # via
+    #   databricks-sdk
+    #   requests
 uv==0.13.10
     # via -r requirements.txt
 uvicorn==0.54.0
-    # via -r requirements.txt
+    # via
+    #   -r requirements.txt
+    #   mlflow-skinny
 yarl==1.25.1
     # via aiohttp
+zipp==4.1.2
+    # via importlib-metadata

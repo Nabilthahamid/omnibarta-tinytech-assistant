@@ -8,7 +8,7 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-from omnibarta.config import Config, hub_cache_dir
+from omnibarta.config import REPO_ROOT, Config, hub_cache_dir
 from omnibarta.language import clean_text
 from omnibarta.text import examples as data
 from omnibarta.catalog import Catalog
@@ -103,7 +103,7 @@ def load(config: Config, per_template: int = 14) -> Dataset:
     massive = {s: massive_examples(cache, s, config.seed) for s in MASSIVE_ROWS}
     tests = {"new phrasings (templates)": templates["test"], "public Bangla e-commerce test": ecom["test"],
              "other-topic Bangla requests (MASSIVE)": massive["test"],
-             "shop probe (written by the developer)": read_probe(config.paths.data_root / "test_real" / "assistant_probe.tsv")}  # fmt: skip
+             "shop probe (written by the developer)": read_probe(REPO_ROOT / "configs" / "probes" / "assistant_probe.tsv")}  # fmt: skip
     train, val, tests, rejected = prepare(
         templates["train"] + ecom["train"] + bitext + massive["train"],
         templates["val"] + ecom["validation"] + massive["validation"], {k: v for k, v in tests.items() if v},

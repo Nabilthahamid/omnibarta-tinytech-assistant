@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Start the TinyTech assistant.
 
-    python run.py --open      on this computer: http://127.0.0.1:8765
-    python run.py --share     also give a temporary public link (Cloudflare quick tunnel)
+    python app/run.py --open      on this computer: http://127.0.0.1:8765
+    python app/run.py --share     also give a temporary public link (Cloudflare quick tunnel)
 
 A public link works only while this window is open and the computer is awake, and it changes at
 every start. Anyone who has it can use the assistant. Public accounts and orders are kept apart
@@ -22,8 +22,8 @@ import threading
 import webbrowser
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent
-sys.path.insert(0, str(REPO))
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 from omnibarta.config import apply_environment, load_config  # noqa: E402
 
@@ -58,6 +58,8 @@ def open_tunnel(port: int, seconds: float = 90.0) -> tuple[subprocess.Popen, str
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--port", type=int, default=8765)  # 8000 is often taken (Docker)
+    parser.add_argument("--host", default="127.0.0.1",
+                        help="address to listen on; 0.0.0.0 is only for use inside a container")
     parser.add_argument("--open", action="store_true", help="open the page in the browser")
     parser.add_argument("--no-voice", action="store_true", help="start faster, without the speech model")
     parser.add_argument("--reply-model", action="store_true",
@@ -84,9 +86,9 @@ def main(argv: list[str] | None = None) -> int:
     import uvicorn
 
     from omnibarta.chat.engine import Engine
-    from omnibarta.web.app import create_app
-    from omnibarta.web.auth import Accounts
-    from omnibarta.web.protect import Public
+    from app.server import create_app
+    from app.auth import Accounts
+    from app.protect import Public
 
     print("Loading models. This takes a moment...", flush=True)
     shop_dir = config.paths.data_root / "shop_public" if share else None
@@ -106,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.open:
             threading.Timer(1.0, webbrowser.open, [address]).start()
         # proxy_headers off: visitor addresses are read only from Cloudflare's own header
-        uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning", proxy_headers=not share)
+        uvicorn.run(app, host=args.host, port=args.port, log_level="warning", proxy_headers=not share)
     finally:
         if tunnel is not None:
             tunnel.terminate()

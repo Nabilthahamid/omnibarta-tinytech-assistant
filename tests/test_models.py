@@ -12,8 +12,8 @@ from omnibarta.text.model import BiLSTMEncoder
 from omnibarta.text.model import Understanding
 from omnibarta.text.model import JointNLU
 from omnibarta.text import faq
-from omnibarta.web.app import create_app
-from omnibarta.web.auth import Accounts, RateLimit
+from app.server import create_app
+from app.auth import Accounts, RateLimit
 from omnibarta.chat.engine import Engine
 from omnibarta.voice import finetune_asr
 from omnibarta.voice.catalog_words import CatalogWords

@@ -73,14 +73,14 @@ def examples(ordinary: list[Example], seed: int = 42) -> dict[str, list[tuple[st
     return parts
 
 
-def train_classifier(rows: list[tuple[str, int, str]], seed: int = 42):
+def train_classifier(rows: list[tuple[str, int, str]], seed: int = 42, strength: float = 4.0):
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import Pipeline
 
     model = Pipeline([
         ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True)),
-        ("logreg", LogisticRegression(max_iter=2000, C=4.0, class_weight="balanced", random_state=seed)),
+        ("logreg", LogisticRegression(max_iter=2000, C=strength, class_weight="balanced", random_state=seed)),
     ])  # fmt: skip
     return model.fit([r[0].lower() for r in rows], [r[1] for r in rows])
 

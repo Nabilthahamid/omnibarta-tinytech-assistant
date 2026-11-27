@@ -1,0 +1,20 @@
+# TinyTech shop rules, given by the shop owner on 2026-11-26.
+# The assistant answers policy questions only from this file. Update it when a rule changes.
+source: shop owner
+return_period_days: 2
+return_requires: [bill, original box]
+warranty_period_years: 1
+warranty_applies_to: every product
+delivery_charge_bdt:
+  inside_dhaka: 70
+  outside_dhaka: 130
+delivery_time_days: 2        # not stated separately for outside Dhaka
+not_yet_stated:
+  - delivery time outside Dhaka, if it differs from 2 days
+  - what the warranty covers and excludes
+  - who pays the delivery charge on a return
+contact:                     # shown on the shop's website
+  hotline: "01581-803013"
+  email: tinytechbd25@gmail.com
+  whatsapp: http://wa.link/f6tg0b
+  facebook: https://www.facebook.com/profile.php?id=61579885843067

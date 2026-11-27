@@ -3,7 +3,7 @@
 
     python scripts/train/reply_model.py [--steps 700]
 
-Writes checkpoints/reply/ (LoRA adapter) and reports/reply.md.
+Writes models/reply/ (LoRA adapter) and reports/reply.md.
 """
 
 from __future__ import annotations
@@ -16,10 +16,11 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 import torch  # noqa: E402
 
+from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.text import examples as support_data  # noqa: E402
 from omnibarta.catalog import Catalog  # noqa: E402
@@ -59,9 +60,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--steps", type=int, default=700)
     parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--lr", type=float, default=2e-4, help="learning rate")
+    tracking.add_arguments(parser)
     args = parser.parse_args(argv)
     config = load_config()
     apply_environment(config)
+    if not args.no_mlflow:
+        tracking.check_server()
     cache = hub_cache_dir(config)
     random.seed(config.seed)
     torch.manual_seed(config.seed)
@@ -87,8 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     model.config.use_cache = False
     model.train()
     rows = [encode(tokenizer, e) for e in train]
-    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=2e-4)
-    schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, 2e-4, total_steps=args.steps, pct_start=0.1, anneal_strategy="linear")
+    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, args.lr, total_steps=args.steps, pct_start=max(0.1, 2 / args.steps), anneal_strategy="linear")
     pad = tokenizer.pad_token_id
     random.shuffle(rows)
     losses = []
@@ -110,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         if (step + 1) % 100 == 0:
             print(f"step {step + 1}: loss {sum(losses[-100:]) / 100:.4f}", flush=True)
     peak = torch.cuda.max_memory_allocated() / 1024**3
-    output = REPO / "checkpoints" / "reply"
+    output, reports = tracking.destinations(args, REPO / "models" / "reply", config.paths.reports_root)
     model.save_pretrained(output)
     model.eval()
     model.config.use_cache = True
@@ -136,8 +141,18 @@ def main(argv: list[str] | None = None) -> int:
               "- Target replies were written by the developer from templates, so ROUGE-L favours the fine-tuned model.",
               "- A reply that fails the fact check is never sent; the assistant uses the template reply.",
               "- No human rated the replies. Do that before relying on the model's Bangla."]  # fmt: skip
-    (config.paths.reports_root / "reply.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    save_metrics(config.paths.reports_root, "reply", {k: {l: s for l, s in v.items() if l != "samples"} for k, v in results.items()})
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "reply.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    scores = {k: {l: s for l, s in v.items() if l != "samples"} for k, v in results.items()}
+    save_metrics(reports, "reply", scores)
+    params = {"base_model": llm.MODEL, "steps": args.steps, "batch_size": args.batch, "learning_rate": args.lr,
+              "lora_rank": 16, "seed": config.seed, "train_examples": len(train)}
+    with tracking.training_run(args, "reply-model", params) as run:
+        for step in range(9, len(losses), 10):
+            run.step(step + 1, {"train_loss": sum(losses[step - 9 : step + 1]) / 10})
+        run.results(scores)
+        run.files(output / "adapter_model.safetensors", output / "adapter_config.json", folder="model")
+        run.files(reports / "reply.md", folder="reports")
     print("\n".join(lines))
     return 0
 

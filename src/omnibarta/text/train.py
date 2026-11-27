@@ -114,7 +114,7 @@ def baseline(train: list[Example], seed: int = 42):
 
 def train_model(
     encoder, tokenizer, train: list[Example], val: list[Example], labels: list[str], output: Path,
-    epochs: int = 4, batch: int = 32, lr: float = 3e-5, seed: int = 42, device: str | None = None,
+    epochs: int = 4, batch: int = 32, lr: float = 3e-5, seed: int = 42, device: str | None = None, on_epoch=None,
 ) -> tuple[JointNLU, dict]:  # fmt: skip
     """Fine-tune, keep the epoch with the best validation macro-F1, and save it."""
     random.seed(seed)
@@ -153,6 +153,8 @@ def train_model(
         history.append({"epoch": epoch + 1, "train_loss": round(total / len(rows), 4), "val": scores["all"],
                         "seconds": round(time.time() - started)})  # fmt: skip
         logger.info("epoch %s", history[-1])
+        if on_epoch:
+            on_epoch(history[-1])
         if scores["all"]["macro_f1"] > best:
             best = scores["all"]["macro_f1"]
             torch.save({k: v.half() if v.is_floating_point() else v for k, v in model.state_dict().items()},

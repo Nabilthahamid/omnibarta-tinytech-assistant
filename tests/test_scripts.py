@@ -8,8 +8,8 @@ import pytest
 
 from tests.conftest import REPO, load_script
 
-SCRIPTS = sorted([*REPO.glob("scripts/*/*.py"), REPO / "run.py"])
-CODE = sorted([*SCRIPTS, *(REPO / "omnibarta").rglob("*.py")])
+SCRIPTS = sorted([*REPO.glob("scripts/**/*.py"), REPO / "app" / "run.py"])
+CODE = sorted({*SCRIPTS, *(REPO / "src").rglob("*.py"), *(REPO / "app").rglob("*.py")})
 
 
 @pytest.mark.parametrize("path", [p for p in SCRIPTS if p.stem != "log_mlflow"], ids=lambda p: p.stem)
@@ -21,7 +21,7 @@ def test_script_loads(path):  # log_mlflow runs in its own container, where MLfl
 def test_project_imports_exist(path):
     """Also checks imports written inside functions, which only fail when that line runs."""
     for node in ast.walk(ast.parse(Path(path).read_text(encoding="utf-8"))):
-        if isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] == "omnibarta":
+        if isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] in ("omnibarta", "app"):
             module = importlib.import_module(node.module)
             for alias in node.names:
                 if not hasattr(module, alias.name):

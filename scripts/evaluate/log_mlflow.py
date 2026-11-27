@@ -4,7 +4,7 @@
     docker compose up -d mlflow
     docker compose run --rm mlflow-import
 
-Nothing is trained here. The numbers come from reports/ and checkpoints/nlu/meta.json, which the
+Nothing is trained here. The numbers come from reports/ and models/nlu/meta.json, which the
 training scripts wrote. Running it again replaces the runs it made before. It needs only MLflow.
 """
 
@@ -117,7 +117,7 @@ def training_data() -> None:
 def text_understanding() -> None:
     experiment = Experiment("2 Text understanding")
     saved = metrics_file("nlu")
-    meta = json.loads((REPO / "checkpoints" / "nlu" / "meta.json").read_text(encoding="utf-8"))
+    meta = json.loads((REPO / "models" / "nlu" / "meta.json").read_text(encoding="utf-8"))
     history = [(h["epoch"], {"0_training/loss": h["train_loss"], "0_training/validation_accuracy": h["val"]["accuracy"],
                              "0_training/validation_macro_f1": h["val"]["macro_f1"],
                              "0_training/seconds_per_epoch": h["seconds"]})

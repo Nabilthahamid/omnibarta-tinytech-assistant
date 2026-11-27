@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 from omnibarta.config import load_config  # noqa: E402
 from omnibarta.catalog import Catalog, Photo, Product, Shop, summary  # noqa: E402

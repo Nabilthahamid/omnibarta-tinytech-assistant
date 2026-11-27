@@ -1,6 +1,7 @@
-# Data, models, environments, tools and secrets
+# Downloaded data, trained models, environments, tools and secrets
 /data/
-/checkpoints/
+/models/*
+!/models/README.md
 /.venv/
 /.hf/
 /.tools/
@@ -10,3 +11,9 @@ __pycache__/
 .env
 *.pem
 *.key
+
+# MLflow runs are committed as evidence of training (do not ignore mlruns/).
+# Only the large model weights inside them are left out: GitHub refuses files over 100 MB.
+/mlruns/.trash/
+/mlruns/**/model.pt
+/mlruns/**/*.safetensors

@@ -74,21 +74,21 @@ class Engine:
         cache = hub_cache_dir(config)
         catalog = config.paths.data_root / "catalog"
         orders = (shop_dir or config.paths.data_root / "shop") / "orders.db"
-        shop = Shop(catalog / "catalog.db", catalog / "policies.yaml", orders)
+        shop = Shop(catalog / "catalog.db", root / "configs" / "policies.yaml", orders)
         if not shop.products:
             raise Unavailable("the catalog is empty; run scripts/prepare/get_products.py")
-        nlu = NLU(root / "checkpoints" / "nlu", cache_dir=cache)
+        nlu = NLU(root / "models" / "nlu", cache_dir=cache)
         image_search = asr = faq = escalation = None
         try:
-            faq = FAQ(root / "checkpoints" / "faq", root / "configs" / "faq.yaml", shop.policies)
+            faq = FAQ(root / "models" / "faq", root / "configs" / "faq.yaml", shop.policies)
         except Exception as error:
             logger.warning("answer search is off: %s", error)
         try:
-            escalation = Escalation(root / "checkpoints" / "escalation.joblib")
+            escalation = Escalation(root / "models" / "escalation.joblib")
         except Exception as error:
             logger.warning("urgent-case detector is off: %s", error)
         try:
-            image_search = ImageSearch(root / "checkpoints" / "vision", ImageEncoder(cache_dir=cache))
+            image_search = ImageSearch(root / "models" / "vision", ImageEncoder(cache_dir=cache))
         except Exception as error:
             logger.warning("photo search is off: %s", error)
         if config.asr.enabled:
@@ -99,7 +99,7 @@ class Engine:
                 logger.warning("voice input is off: %s", error)
                 asr = None
         bangla = writer = None
-        tuned = root / "checkpoints" / "asr"
+        tuned = root / "models" / "asr"
         if asr is not None and (tuned / "meta.json").is_file():
             if json.loads((tuned / "meta.json").read_text(encoding="utf-8")).get("use_for_bangla"):
                 settings = config.asr.model_copy(update={"model": str(tuned / "ct2"), "language": "bn"})
@@ -109,7 +109,7 @@ class Engine:
             from omnibarta.chat.llm import ReplyWriter
 
             brands = tuple(sorted({b for p in shop.products for b in p.brands if len(b) >= 4}))
-            writer = ReplyWriter(root / "checkpoints" / "reply", brands, cache)
+            writer = ReplyWriter(root / "models" / "reply", brands, cache)
         return cls(config, shop, nlu, image_search, asr, EdgeSpeech(), faq, escalation, bangla, writer)
 
     def session(self, session_id: str, customer: str = "guest") -> Session:

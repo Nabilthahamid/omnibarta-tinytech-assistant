@@ -4,7 +4,7 @@
     python scripts/train/speech_model.py [--steps 3000]
 
 Needs scripts/prepare/download.py (OpenSLR 53 part 0) and data/raw/fleurs/bn_in.
-Writes checkpoints/asr/ (CTranslate2 model for faster-whisper) and reports/voice.md.
+Writes models/asr/ (CTranslate2 model for faster-whisper) and reports/voice.md.
 """
 
 from __future__ import annotations
@@ -18,10 +18,11 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 import torch  # noqa: E402
 
+from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.metrics import error_rates  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
@@ -61,15 +62,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--evaluate-only", action="store_true")
+    parser.add_argument("--lr", type=float, default=1e-5, help="learning rate")
+    tracking.add_arguments(parser)
     args = parser.parse_args(argv)
     config = load_config()
     apply_environment(config)
+    if not args.no_mlflow:
+        tracking.check_server()
     cache = hub_cache_dir(config)
     random.seed(config.seed)
     torch.manual_seed(config.seed)
     from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
-    output = REPO / "checkpoints" / "asr"
+    output, reports = tracking.destinations(args, REPO / "models" / "asr", config.paths.reports_root)
     tuned, converted = output / "whisper-small-bn", output / "ct2"
     clips = asr.read_openslr(config.paths.data_root / "raw" / "openslr53")
     train_clips, val_clips = asr.split_by_speaker(clips, 300, config.seed)
@@ -90,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         print("untrained:", results["whisper-small, untrained"], flush=True)
         model.generation_config.language, model.generation_config.task = "bengali", "transcribe"
         history = asr.train(model, processor, train_clips, val_clips, tuned, args.steps, args.batch,
-                            log=lambda row: print(row, flush=True))  # fmt: skip
+                            lr=args.lr, log=lambda row: print(row, flush=True))  # fmt: skip
         peak = torch.cuda.max_memory_allocated() / 1024**3
         del model
         gc.collect()
@@ -126,8 +131,18 @@ def main(argv: list[str] | None = None) -> int:
     lines += ["", "## How to read this", "",
               "- FLEURS is read news-style text, not shop requests. Own shop voice queries were not recorded.",
               "- Only one of sixteen OpenSLR 53 parts was used; more data should lower the error further."]  # fmt: skip
-    (config.paths.reports_root / "voice.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    save_metrics(config.paths.reports_root, "voice", {"results": results, "use_fine_tuned": use})
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "voice.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    save_metrics(reports, "voice", {"results": results, "use_fine_tuned": use})
+    params = {"base_model": BASE, "steps": args.steps, "batch_size": args.batch, "learning_rate": args.lr,
+              "seed": config.seed, "train_clips": len(train_clips), "test_clips": len(test),
+              "evaluate_only": args.evaluate_only}
+    with tracking.training_run(args, "speech-model", params) as run:
+        for row in history:
+            run.step(row["step"], {"train_loss": row["train_loss"], "validation_wer": row["validation"]["wer"]})
+        run.results({"test": results})
+        run.files(tuned, folder="model")
+        run.files(reports / "voice.md", folder="reports")
     print("\n".join(lines))
     return 0
 

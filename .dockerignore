@@ -1,0 +1,9 @@
+# Only the code goes into the image. Data and models are mounted when the container runs.
+**
+!requirements.lock
+!src/**
+!app/**
+!configs/**
+!scripts/**
+**/__pycache__
+**/*.pyc

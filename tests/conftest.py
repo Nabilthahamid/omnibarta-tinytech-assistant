@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 # Tests call "ffmpeg" by name, so put the project's portable copy first when there is one.
 _LOCAL_FFMPEG = REPO / ".tools" / "ffmpeg" / "bin"
 if _LOCAL_FFMPEG.is_dir():
@@ -24,8 +24,8 @@ from omnibarta.config import Config, load_config  # noqa: E402
 
 
 def load_script(name: str):
-    """Import a script from scripts/ (or run.py) by its file name."""
-    [path] = [p for p in (*REPO.glob("scripts/*/*.py"), REPO / "run.py") if p.stem == name]
+    """Import a script from scripts/ (or app/run.py) by its file name."""
+    [path] = [p for p in (*REPO.glob("scripts/**/*.py"), REPO / "app" / "run.py") if p.stem == name]
     spec = importlib.util.spec_from_file_location(f"script_{name}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

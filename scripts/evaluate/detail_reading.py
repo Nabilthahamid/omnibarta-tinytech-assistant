@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.text import examples as support_data  # noqa: E402
@@ -87,8 +87,8 @@ def main() -> int:
     intents = support_data.load_intents()
     categories = intents["categories"]
     names = matcher.ProductMatcher(products)
-    model = NLU(REPO / "checkpoints" / "nlu", cache_dir=hub_cache_dir(config))
-    sets = {"harder messages (developer-written)": probe(config.paths.data_root / "test_real" / "details_probe.tsv", products),
+    model = NLU(REPO / "models" / "nlu", cache_dir=hub_cache_dir(config))
+    sets = {"harder messages (developer-written)": probe(REPO / "configs" / "probes" / "details_probe.tsv", products),
             "new template phrasings": templates(products, categories, intents, config.seed)}  # fmt: skip
     lines = ["# Reading details: rules compared with the model", "",
              "'Correct' for a product means it is the one found or among the first three offered.", ""]

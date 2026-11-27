@@ -15,7 +15,7 @@ from omnibarta.chat.manager import DialogueManager, Session
 from omnibarta.chat.tools import Shop
 from omnibarta.text.model import Understanding
 from omnibarta.text.model import IGNORE, TAGS, JointNLU, align_tags, decode_spans
-from omnibarta.web.app import create_app
+from app.server import create_app
 from omnibarta.chat.engine import Engine
 from omnibarta.vision.finetune import Photos, calibrate, choose_held_out, evaluate, supcon_loss, train_head
 from omnibarta.vision.search import ImageIndex, ImageResult, Thresholds

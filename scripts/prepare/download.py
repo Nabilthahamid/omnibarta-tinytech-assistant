@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Download the models and data the project needs, into this project.
 
-    python scripts/prepare/download.py               models and training data
+    python scripts/prepare/download.py               all models, training data and speech test clips
+    python scripts/prepare/download.py --app         only what the assistant and its training need
     python scripts/prepare/download.py --test-data   public data used ONLY for testing
 
 The public test data is not from TinyTech customers; credit it in the project report:
@@ -18,6 +19,7 @@ import json
 import random
 import re
 import sys
+import tarfile
 import urllib.error
 import urllib.request
 import zipfile
@@ -25,16 +27,19 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 
 # model id -> the only files to fetch (one set of weights each)
 _TEXT_FILES = ["*.json", "*.txt", "*.model"]
-MODELS = {
+APP_MODELS = {
     "xlm-roberta-base": [*_TEXT_FILES, "model.safetensors"],  # MIT
     "intfloat/multilingual-e5-small": [*_TEXT_FILES, "model.safetensors"],  # MIT
     "google/siglip2-base-patch16-224": [*_TEXT_FILES, "model.safetensors"],  # Apache-2.0
+}
+# for the comparisons, the speech experiment and the optional reply model
+EXTRA_MODELS = {
     "openai/whisper-small": [*_TEXT_FILES, "model.safetensors"],  # Apache-2.0
     "Qwen/Qwen2.5-1.5B-Instruct": [*_TEXT_FILES, "model.safetensors"],  # Apache-2.0
     "google/muril-base-cased": [*_TEXT_FILES, "pytorch_model.bin"],  # Apache-2.0
@@ -47,6 +52,7 @@ DATASETS = {
     "AmazonScience/massive": ("refs/convert/parquet", ["bn-BD/*"]),  # CC BY 4.0
 }
 SPEECH_MODEL = "large-v3"  # faster-whisper's copy of Whisper large-v3, used by the assistant
+FLEURS_REVISION = "70bb2e84b976b7e960aa89f1c648e09c59f894dd"  # google/fleurs, CC BY 4.0
 SPEECH_URL = "https://www.openslr.org/resources/53/asr_bengali_0.zip"  # OpenSLR 53, CC BY-SA 4.0
 ABO = "https://amazon-berkeley-objects.s3.amazonaws.com"
 # Product types close to what the shop sells: the hardest photos to reject.
@@ -84,12 +90,33 @@ def speech_shard(folder: Path) -> None:
     done.touch()
 
 
-def models_and_training_data(config) -> None:
+def fleurs(data_root: Path, cache: Path) -> None:
+    """The Bangla and English FLEURS test clips (about 950 MB), used only to measure speech."""
+    from huggingface_hub import hf_hub_download
+
+    for group in ("bn_in", "en_us"):
+        folder = data_root / "raw" / "fleurs" / group
+        clips, done = folder / "test", folder / ".unpacked"
+        if done.exists() or any(clips.glob("*.wav")):
+            continue
+        clips.mkdir(parents=True, exist_ok=True)
+        options = {"repo_type": "dataset", "revision": FLEURS_REVISION, "cache_dir": cache}
+        (folder / "test.tsv").write_bytes(Path(hf_hub_download("google/fleurs", f"data/{group}/test.tsv", **options)).read_bytes())
+        with tarfile.open(hf_hub_download("google/fleurs", f"data/{group}/audio/test.tar.gz", **options)) as bundle:
+            for member in bundle:
+                name = Path(member.name).name  # only the file name is used, so nothing can land elsewhere
+                if member.isfile() and name.lower().endswith(".wav"):
+                    (clips / name).write_bytes(bundle.extractfile(member).read())
+        done.touch()
+        print("ready: FLEURS", group, flush=True)
+
+
+def models_and_training_data(config, app_only: bool = False) -> None:
     from faster_whisper.utils import download_model
     from huggingface_hub import snapshot_download
 
     cache = hub_cache_dir(config)
-    for model, patterns in MODELS.items():
+    for model, patterns in (APP_MODELS if app_only else APP_MODELS | EXTRA_MODELS).items():
         # one file at a time: parallel downloads can trip a Windows file-link permission error
         snapshot_download(model, allow_patterns=patterns, cache_dir=cache, max_workers=1)
         print("ready:", model, flush=True)
@@ -99,8 +126,11 @@ def models_and_training_data(config) -> None:
         snapshot_download(name, repo_type="dataset", revision=revision, allow_patterns=patterns, cache_dir=cache,
                           max_workers=1)  # fmt: skip
         print("ready:", name, flush=True)
+    if app_only:
+        return
     speech_shard(config.paths.data_root / "raw" / "openslr53")
     print("ready: OpenSLR 53 part 0", flush=True)
+    fleurs(config.paths.data_root, cache)
 
 
 def fetch(url: str, target: Path) -> Path:
@@ -188,11 +218,16 @@ def test_data(config) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--test-data", action="store_true", help="download the public test data instead")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--app", action="store_true", help="only what the assistant and its training need")
+    choice.add_argument("--test-data", action="store_true", help="download the public test data instead")
     args = parser.parse_args(argv)
     config = load_config()
     apply_environment(config)
-    (test_data if args.test_data else models_and_training_data)(config)
+    if args.test_data:
+        test_data(config)
+    else:
+        models_and_training_data(config, args.app)
     return 0
 
 

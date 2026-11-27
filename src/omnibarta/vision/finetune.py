@@ -73,7 +73,7 @@ def choose_held_out(product_ids: list[int], seed: int = 42, minimum: int = 3) ->
 
 
 def train_head(photos: Photos, steps: int = 600, products_per_batch: int = 64, views_per_product: int = 4,
-               lr: float = 3e-4, seed: int = 42, device: str = "cpu") -> ProjectionHead:  # fmt: skip
+               lr: float = 3e-4, seed: int = 42, device: str = "cpu", on_step=None) -> ProjectionHead:  # fmt: skip
     """Batches of P products x K views drawn from non-held-out photos."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
@@ -86,7 +86,7 @@ def train_head(photos: Photos, steps: int = 600, products_per_batch: int = 64, v
     optimizer = torch.optim.AdamW(head.parameters(), lr=lr, weight_decay=0.05)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, steps)
     names = list(stacked)
-    for _ in range(steps):
+    for step in range(1, steps + 1):
         chosen = rng.sample(names, min(products_per_batch, len(names)))
         batch = torch.cat([stacked[p][[rng.randrange(len(stacked[p])) for _ in range(views_per_product)]] for p in chosen])
         labels = torch.arange(len(chosen)).repeat_interleave(views_per_product)
@@ -95,6 +95,8 @@ def train_head(photos: Photos, steps: int = 600, products_per_batch: int = 64, v
         loss.backward()
         optimizer.step()
         scheduler.step()
+        if on_step and (step % 25 == 0 or step == steps):
+            on_step(step, loss.item())
     return head.cpu().eval()
 
 

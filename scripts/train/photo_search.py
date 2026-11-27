@@ -2,6 +2,10 @@
 """Build the product image index, train the head if it helps, and write reports/vision.md.
 
     python scripts/train/photo_search.py
+    python scripts/train/photo_search.py --steps 200 --lr 1e-3 --output models/experiments/photo-lr1e-3
+    python scripts/train/photo_search.py --index-only      add new products, without training
+
+Training is recorded in MLflow.
 """
 
 from __future__ import annotations
@@ -13,11 +17,12 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 import torch  # noqa: E402
 from PIL import Image  # noqa: E402
 
+from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.catalog import Catalog  # noqa: E402
 from omnibarta.media import load_image  # noqa: E402
@@ -33,12 +38,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--views", type=int, default=6, help="phone-like versions of every photo")
     parser.add_argument("--steps", type=int, default=600)
+    parser.add_argument("--lr", type=float, default=3e-4, help="learning rate")
     parser.add_argument("--index-only", action="store_true",
                         help="add new catalog photos to the search without retraining")
+    tracking.add_arguments(parser)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = load_config()
     apply_environment(config)
+    if not (args.no_mlflow or args.index_only):
+        tracking.check_server()
     root = config.paths.data_root / "catalog"
     pairs = [(p.product_id, root / photo.file) for p in Catalog(root / "catalog.db").all() for photo in p.photos]
     if not pairs:
@@ -47,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     encoder = ImageEncoder(cache_dir=hub_cache_dir(config))
 
     if args.index_only:
-        output = REPO / "checkpoints" / "vision"
+        output = REPO / "models" / "vision"
         old = ImageSearch(output, encoder)
         vectors = torch.cat([encoder([load_image(path) for _, path in pairs[i : i + 32]]) for i in range(0, len(pairs), 32)])
         if old.head is not None:
@@ -71,7 +80,9 @@ def main(argv: list[str] | None = None) -> int:
     query_views = torch.cat(queries)
 
     device = encoder.device
-    head = finetune.train_head(photos, steps=args.steps, seed=config.seed, device=device)
+    losses = []
+    head = finetune.train_head(photos, steps=args.steps, lr=args.lr, seed=config.seed, device=device,
+                               on_step=lambda step, loss: losses.append((step, loss)))  # fmt: skip
     zero = finetune.evaluate(photos, query_views, None)
     trained = finetune.evaluate(photos, query_views, head)
     # The head is kept only if it does better on real held-out photos without losing on phone-like ones.
@@ -83,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     chosen = trained if use_head else zero
     thresholds, behaviour = finetune.calibrate(chosen["scores"])
 
-    output = REPO / "checkpoints" / "vision"
+    output, reports = tracking.destinations(args, REPO / "models" / "vision", config.paths.reports_root)
     output.mkdir(parents=True, exist_ok=True)
     vectors = head(photos.originals).detach() if use_head else photos.originals
     if use_head:
@@ -102,10 +113,18 @@ def main(argv: list[str] | None = None) -> int:
               "- Held-out queries are real shop photos never used for training; many are close variants of the gallery photos.",
               "- Augmented queries are synthetic. Neither test uses real customer phone photos, which are still needed.",
               "- Thresholds were chosen on these same queries, so the answering figures are optimistic."]  # fmt: skip
-    save_metrics(config.paths.reports_root, "vision", {"metrics": chosen["metrics"], "zero_shot": zero["metrics"],
+    save_metrics(reports, "vision", {"metrics": chosen["metrics"], "zero_shot": zero["metrics"],
                  "behaviour": {k.replace(" ", "_"): v for k, v in behaviour.items()}})  # fmt: skip
-    config.paths.reports_root.mkdir(parents=True, exist_ok=True)
-    (config.paths.reports_root / "vision.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "vision.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    params = {"base_model": "google/siglip2-base-patch16-224", "steps": args.steps, "learning_rate": args.lr,
+              "phone_like_views": args.views, "seed": config.seed, "photos": len(pairs), "head_used": use_head}
+    with tracking.training_run(args, "photo-search", params) as run:
+        for step, loss in losses:
+            run.step(step, {"train_loss": loss})
+        run.results({"untrained": zero["metrics"], "trained_head": trained["metrics"]})
+        run.files(output / "head.pt", output / "index.pt", folder="model")
+        run.files(reports / "vision.md", folder="reports")
     print("\n".join(lines))
     return 0
 

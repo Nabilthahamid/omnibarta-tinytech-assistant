@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.catalog import Catalog  # noqa: E402
@@ -61,8 +61,8 @@ def main() -> int:
     apply_environment(config)
     cache = hub_cache_dir(config)
     data_root = config.paths.data_root
-    nlu = NLU(REPO / "checkpoints" / "nlu", cache_dir=cache)
-    search = ImageSearch(REPO / "checkpoints" / "vision", ImageEncoder(cache_dir=cache))
+    nlu = NLU(REPO / "models" / "nlu", cache_dir=cache)
+    search = ImageSearch(REPO / "models" / "vision", ImageEncoder(cache_dir=cache))
     metrics: dict = {}
     lines = ["# Results on test data never used for training", "", "## Public data (not TinyTech customers)", ""]
 

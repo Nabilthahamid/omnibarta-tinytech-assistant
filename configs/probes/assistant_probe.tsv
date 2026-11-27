@@ -1,0 +1,57 @@
+intent	language	text
+greet	en	good afternoon team
+greet	bn	ভাইয়া সালাম নিবেন
+greet	banglish	hello bhaiya keu ki ache
+thanks	en	alright, thank you so much
+thanks	bn	ঠিক আছে ভাই, ভালো থাকেন
+thanks	banglish	okk thank u vaiya
+product_search	en	need a wireless mouse under 1500
+product_search	en	what keyboards do you have in stock
+product_search	bn	২০০০ টাকার মধ্যে ভালো গেমপ্যাড দেখান তো
+product_search	bn	আপনাদের হেডফোন আছে নাকি?
+product_search	banglish	3000 er moddhe mechanical keyboard dekhan
+product_search	banglish	mouse pad ache apnader kache?
+product_details	en	can you share the specs of the VXE R1S
+product_details	en	what dpi does the EWEADN E7 have
+product_details	bn	EWEADN E7 মাউসটার ডিটেইলস একটু বলবেন?
+product_details	banglish	AULA F75 er features gula bolen
+price	en	how much for the Fantech MP80
+price	en	price of AULA F75 Pro?
+price	bn	VXE R1 SE+ এর দাম কত পড়বে?
+price	banglish	GameSir Nova 2 Lite er dam koto vai
+price	banglish	etar price koto
+stock	en	is the EWEADN E7 still available in black
+stock	bn	সাদা কালারটা কি স্টকে আছে?
+stock	banglish	black color ta ki paoa jabe
+return_policy	en	if I don't like it can I send it back
+return_policy	bn	ফেরত দিতে চাইলে কী করতে হবে?
+return_policy	banglish	product pochondo na hole ferot deya jabe?
+warranty	en	how long are your products covered
+warranty	bn	কিবোর্ডে কত বছরের ওয়ারেন্টি পাবো?
+warranty	banglish	mouse er warranty koto din vai
+delivery	en	what would shipping to Rajshahi cost me
+delivery	en	how many days until my parcel reaches Dhaka
+delivery	bn	ঢাকার বাইরে পাঠাতে কত টাকা নেন?
+delivery	banglish	dhakar vitore delivery charge koto taka
+delivery	banglish	order dile koy din e hate pabo
+order_status	en	any news on order TT-1002
+order_status	bn	আমার TT-1001 অর্ডারটা এখন কোথায়?
+order_status	banglish	TT-1003 order ta kobe asbe
+cancel_order	en	please cancel TT-1001, I ordered by mistake
+cancel_order	bn	TT-1001 অর্ডারটা বাতিল করে দেন
+cancel_order	banglish	amar order ta cancel kore den vai
+contact_human	en	I would rather speak with someone from your shop
+contact_human	bn	দোকানের কারো নাম্বার দেওয়া যাবে?
+contact_human	banglish	ekjon manush er sathe kotha bolte chai
+complaint	en	the keyboard arrived with two dead keys
+complaint	bn	মাউসটা তিন দিনেই নষ্ট হয়ে গেল
+complaint	banglish	headphone e ek pasher sound ashe na, khub kharap
+payment	en	can I pay with bKash on delivery
+payment	bn	পেমেন্ট কীভাবে করা যায়?
+payment	banglish	nagad e taka pathano jabe?
+discount	en	any discount if I buy two keyboards
+discount	bn	এখন কি কোনো অফার আছে ভাই?
+discount	banglish	ektu kom rakhen na vai
+out_of_scope	en	can you help me with my homework
+out_of_scope	bn	আজকে বৃষ্টি হবে নাকি?
+out_of_scope	banglish	tumi ki football khela dekho

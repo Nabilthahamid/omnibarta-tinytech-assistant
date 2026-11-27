@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
@@ -104,7 +104,7 @@ async def run(engine: Engine, config, count: int, reply_model: bool) -> dict:
     peak = gpu_used_gb()
     outcomes, breaches, failures = [], 0, []
     for index, case in enumerate(cases):
-        shop = Shop(catalog / "catalog.db", catalog / "policies.yaml", ":memory:")
+        shop = Shop(catalog / "catalog.db", REPO / "configs" / "policies.yaml", ":memory:")
         engine.shop = engine.manager.shop = shop  # fresh sample orders
         replies, good = [], True
         for text, customer, expected in case["turns"]:

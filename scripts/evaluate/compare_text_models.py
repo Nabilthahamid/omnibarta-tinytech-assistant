@@ -17,12 +17,13 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from sklearn.metrics import confusion_matrix, f1_score  # noqa: E402
 
+from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
 from omnibarta.text import dataset, train as trainer  # noqa: E402
@@ -46,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--batch", type=int, default=32)
+    parser.add_argument("--no-mlflow", action="store_true", help="do not record the runs")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = load_config()
@@ -54,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     from transformers import AutoModel, AutoTokenizer
 
     ds = dataset.load(config)
-    scratch = REPO / "checkpoints" / "nlu_compare"
+    scratch = REPO / "models" / "nlu_compare"
     predictions: dict[str, dict[str, tuple[list[str], list]]] = {}
 
     def record(name: str, model, tokenizer) -> None:
@@ -82,15 +84,23 @@ def main(argv: list[str] | None = None) -> int:
             kwargs = {} if "banglabert" in source else {"add_pooling_layer": False}
             encoder = AutoModel.from_pretrained(source, cache_dir=cache, local_files_only=True, **kwargs)
         folder = scratch / name.replace(" ", "_")
-        model, _ = trainer.train_model(encoder, tokenizer, ds.train, ds.val, ds.labels, folder,
-                                       epochs=epochs, batch=args.batch, lr=rate, seed=seed)  # fmt: skip
-        record(name, model, tokenizer)
+        params = {"base_model": source or "BiLSTM", "epochs": epochs, "batch_size": args.batch, "learning_rate": rate,
+                  "seed": seed, "train_sentences": len(ds.train)}  # fmt: skip
+        tracked = argparse.Namespace(no_mlflow=args.no_mlflow, run_name=name)
+        with tracking.training_run(tracked, "text-model-comparison", params) as run:
+            model, _ = trainer.train_model(
+                encoder, tokenizer, ds.train, ds.val, ds.labels, folder, epochs=epochs, batch=args.batch, lr=rate,
+                seed=seed, on_epoch=lambda h: run.step(h["epoch"], {
+                    "train_loss": h["train_loss"], "validation_accuracy": h["val"]["accuracy"],
+                    "validation_macro_f1": h["val"]["macro_f1"]}))  # fmt: skip
+            record(name, model, tokenizer)
+            run.results({test: trainer.evaluate(ds.tests[test], found[0]) for test, found in predictions[name].items()})
         del model, encoder
         gc.collect()
         torch.cuda.empty_cache()
         shutil.rmtree(folder)  # comparison weights are not kept
 
-    main_model = NLU(REPO / "checkpoints" / "nlu", cache_dir=cache)
+    main_model = NLU(REPO / "models" / "nlu", cache_dir=cache)
     record("XLM-RoBERTa seed 42 (used by the assistant)", main_model.model, main_model.tokenizer)
 
     lines = ["# Understanding models compared", "",

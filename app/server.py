@@ -14,9 +14,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from omnibarta.media import MediaError
-from omnibarta.web.auth import AccountError, Accounts, RateLimit
+from app.auth import AccountError, Accounts, RateLimit
 from omnibarta.chat.engine import Engine, Unavailable
-from omnibarta.web.protect import BodyLimit, Public
+from app.protect import BodyLimit, Public
 
 logger = logging.getLogger(__name__)
 STATIC = Path(__file__).parent / "static"

@@ -1,0 +1,7 @@
+$ docker ps --filter name=tinytech
+NAMES           IMAGE                STATUS                    PORTS
+tinytech-test   tinytech-assistant   Up 12 minutes (healthy)   127.0.0.1:8765->8765/tcp
+
+$ docker images tinytech-assistant
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+tinytech-assistant:latest   6371d81d7f59       12.2GB         4.15GB   U    

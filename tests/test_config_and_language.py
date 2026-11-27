@@ -6,7 +6,7 @@ import unicodedata
 import pytest
 from pydantic import ValidationError
 
-from omnibarta.config import load_config, local_tool
+from omnibarta.config import apply_environment, load_config, local_tool
 from omnibarta.language import (
     LanguageDetector,
     bengali_ratio,
@@ -33,6 +33,16 @@ def test_portable_ffmpeg_is_preferred_only_for_bare_names(tmp_path):
     assert local_tool("ffmpeg", tmp_path) == str(copy)
     explicit = str(tmp_path / "elsewhere" / "ffmpeg")
     assert local_tool(explicit, tmp_path) == explicit
+
+
+def test_answering_does_not_need_the_internet(monkeypatch):
+    for name in ("HF_HOME", "HF_HUB_DISABLE_SYMLINKS_WARNING", "HF_HUB_OFFLINE"):
+        monkeypatch.setenv(name, "")  # remembered, so the real values come back after the test
+        monkeypatch.delenv(name)
+    apply_environment(load_config())  # downloading and training may use the network
+    assert "HF_HUB_OFFLINE" not in os.environ
+    apply_environment(load_config(), offline=True)
+    assert os.environ["HF_HUB_OFFLINE"] == "1"
 
 
 def test_unknown_config_key_is_rejected(tmp_path):

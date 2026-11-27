@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"file not found: {path}")
     sys.stdout.reconfigure(encoding="utf-8")
     config = load_config()
-    apply_environment(config)
+    apply_environment(config, offline=True)
     if not args.audio:  # the speech model is large; load it only for a recording
         config = config.model_copy(update={"asr": config.asr.model_copy(update={"enabled": False})})
 

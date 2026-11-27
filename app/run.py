@@ -79,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Port {args.port} is in use. Stop the other chatbot window first, or add --port {args.port + 1}", file=sys.stderr)
             return 1
     config = load_config()
-    apply_environment(config)
+    apply_environment(config, offline=True)
     if args.no_voice:
         config = config.model_copy(update={"asr": config.asr.model_copy(update={"enabled": False})})
 

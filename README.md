@@ -58,7 +58,8 @@ downloaded. Add `--no-mlflow` to train without recording.
 ```
 
 The page opens at http://127.0.0.1:8765. Type a message, press **Photo** to upload a product photo,
-or press **Talk** to speak. Press `Ctrl+C` to stop.
+or press **Talk** to speak. Press `Ctrl+C` to stop. After setup the app works without internet
+(spoken replies and the public link need it).
 
 | option | effect |
 |---|---|

@@ -122,10 +122,15 @@ def hub_cache_dir(config: Config) -> Path:
     return config.paths.hf_home / "hub"
 
 
-def apply_environment(config: Config) -> None:
+def apply_environment(config: Config, offline: bool = False) -> None:
     """Point model downloads at the configured drive unless the user already set it.
+
+    ``offline`` is for answering messages: every model is already on disk, and without it some
+    libraries still ask Hugging Face while loading, so the app could not start without internet.
 
     Must run before ``transformers`` or ``huggingface_hub`` are imported.
     """
     os.environ.setdefault("HF_HOME", str(config.paths.hf_home))
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    if offline:
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")

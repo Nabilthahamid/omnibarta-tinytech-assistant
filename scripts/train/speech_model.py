@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Fine-tune Whisper small for Bangla and compare it on the FLEURS test set.
 
-    python scripts/train/speech_model.py [--steps 3000]
+    python scripts/train/speech_model.py [--steps 2500]
 
 Needs scripts/prepare/download.py (OpenSLR 53 part 0) and data/raw/fleurs/bn_in.
 Writes models/asr/ (CTranslate2 model for faster-whisper) and reports/voice.md.
@@ -59,12 +59,13 @@ def measure_faster(config, cache, model: str, waves: list, references: list[str]
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--steps", type=int, default=3000)
+    parser.add_argument("--steps", type=int, default=2500)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--evaluate-only", action="store_true")
     parser.add_argument("--lr", type=float, default=1e-5, help="learning rate")
     tracking.add_arguments(parser)
     args = parser.parse_args(argv)
+    begun = time.time()
     config = load_config()
     apply_environment(config)
     if not args.no_mlflow:
@@ -137,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     params = {"base_model": BASE, "steps": args.steps, "batch_size": args.batch, "learning_rate": args.lr,
               "seed": config.seed, "train_clips": len(train_clips), "test_clips": len(test),
               "evaluate_only": args.evaluate_only}
-    with tracking.training_run(args, "speech-model", params) as run:
+    with tracking.training_run(args, "speech-model", params, started=begun) as run:
         for row in history:
             run.step(row["step"], {"train_loss": row["train_loss"], "validation_wer": row["validation"]["wer"]})
         run.results({"test": results})

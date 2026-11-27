@@ -3,7 +3,8 @@
 
     python scripts/evaluate/final_report.py [--reply-model]
 
-Reads reports/metrics/*.json from the earlier phases and writes reports/final.md.
+Reads reports/metrics/*.json from the earlier steps, writes reports/final.md and records the results
+in MLflow.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ import numpy as np  # noqa: E402
 import yaml  # noqa: E402
 from PIL import Image  # noqa: E402
 
+from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, load_config  # noqa: E402
 from omnibarta.text import examples as support_data  # noqa: E402
 from omnibarta.chat.tools import Shop  # noqa: E402
@@ -225,9 +227,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--reply-model", action="store_true")
     parser.add_argument("--conversations", type=int, default=144)
+    parser.add_argument("--run-name", help="name of this run in MLflow")
+    parser.add_argument("--no-mlflow", action="store_true", help="do not record this run")
     args = parser.parse_args(argv)
     config = load_config()
     apply_environment(config)
+    if not args.no_mlflow:
+        tracking.check_server()
     engine = Engine.load(config, REPO, reply_model=args.reply_model)
     system = asyncio.run(run(engine, config, args.conversations, args.reply_model))
     reports = config.paths.reports_root
@@ -257,6 +263,11 @@ def main(argv: list[str] | None = None) -> int:
               "- Voice timing uses FLEURS speech, not shop requests; photos are altered shop photos.",
               "- Gates that need real customers, phone photos, recordings or ratings stay unmeasured (data/collection/)."]  # fmt: skip
     (reports / "final.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    params = {"conversations": args.conversations, "reply_model": args.reply_model, "seed": config.seed}
+    with tracking.training_run(args, "final-evaluation", params) as record:
+        record.results({"gates": count, **load_metrics(reports)})
+        record.files(reports / "final.md", reports / "test_data.md", reports / "details.md", folder="reports")
+        record.files(reports / "figures", folder="plots")
     print("\n".join(lines))
     return 0
 

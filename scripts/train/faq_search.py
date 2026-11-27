@@ -13,6 +13,7 @@ import argparse
 import json
 import random
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -26,7 +27,7 @@ from omnibarta.config import apply_environment, hub_cache_dir, load_config  # no
 from omnibarta.metrics import save_metrics  # noqa: E402
 from omnibarta.text import faq  # noqa: E402
 
-EPOCHS, BATCH = 12, 32
+EPOCHS, BATCH = 6, 32
 STYLES = ("en", "bn", "banglish")
 
 
@@ -77,9 +78,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--epochs", type=int, default=EPOCHS)
     parser.add_argument("--batch", type=int, default=BATCH)
-    parser.add_argument("--lr", type=float, default=2e-5, help="learning rate")
+    parser.add_argument("--lr", type=float, default=5e-5, help="learning rate")
     tracking.add_arguments(parser)
     args = parser.parse_args(argv)
+    begun = time.time()
     config = load_config()
     apply_environment(config)
     if not args.no_mlflow:
@@ -156,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     save_metrics(reports, "retrieval", {"results": results, "threshold": best_threshold})
     params = {"base_model": faq.MODEL, "epochs": args.epochs, "batch_size": args.batch, "learning_rate": args.lr,
               "weight_decay": 0.01, "seed": config.seed, "train_questions": len(parts["train"])}
-    with tracking.training_run(args, "faq-search", params) as run:
+    with tracking.training_run(args, "faq-search", params, started=begun) as run:
         for epoch, values in curve:
             run.step(epoch, values)
         run.results({"test": results, "threshold": best_threshold})

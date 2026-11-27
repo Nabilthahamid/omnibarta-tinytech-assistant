@@ -2,7 +2,7 @@
 """Build the product image index, train the head if it helps, and write reports/vision.md.
 
     python scripts/train/photo_search.py
-    python scripts/train/photo_search.py --steps 200 --lr 1e-3 --output models/experiments/photo-lr1e-3
+    python scripts/train/photo_search.py --steps 600 --lr 3e-4 --output models/experiments/photo-600-steps
     python scripts/train/photo_search.py --index-only      add new products, without training
 
 Training is recorded in MLflow.
@@ -14,6 +14,7 @@ import argparse
 import logging
 import random
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -37,12 +38,13 @@ logger = logging.getLogger("image_search")
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--views", type=int, default=6, help="phone-like versions of every photo")
-    parser.add_argument("--steps", type=int, default=600)
-    parser.add_argument("--lr", type=float, default=3e-4, help="learning rate")
+    parser.add_argument("--steps", type=int, default=200)
+    parser.add_argument("--lr", type=float, default=1e-3, help="learning rate")
     parser.add_argument("--index-only", action="store_true",
                         help="add new catalog photos to the search without retraining")
     tracking.add_arguments(parser)
     args = parser.parse_args(argv)
+    begun = time.time()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = load_config()
     apply_environment(config)
@@ -119,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     (reports / "vision.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     params = {"base_model": "google/siglip2-base-patch16-224", "steps": args.steps, "learning_rate": args.lr,
               "phone_like_views": args.views, "seed": config.seed, "photos": len(pairs), "head_used": use_head}
-    with tracking.training_run(args, "photo-search", params) as run:
+    with tracking.training_run(args, "photo-search", params, started=begun) as run:
         for step, loss in losses:
             run.step(step, {"train_loss": loss})
         run.results({"untrained": zero["metrics"], "trained_head": trained["metrics"]})

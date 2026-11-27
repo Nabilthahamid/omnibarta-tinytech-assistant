@@ -121,8 +121,10 @@ class Run:
 
 
 @contextmanager
-def training_run(args: argparse.Namespace, experiment: str, params: dict) -> Iterator[Run]:
-    """Record everything done inside the block as one MLflow run."""
+def training_run(args: argparse.Namespace, experiment: str, params: dict,
+                 started: float | None = None) -> Iterator[Run]:
+    """Record one MLflow run. ``started`` is when training began (``time.time()``), for scripts that
+    record after training; without it the run's duration would show only the time taken to save."""
     if args.no_mlflow:
         yield Run()
         return
@@ -135,7 +137,15 @@ def training_run(args: argparse.Namespace, experiment: str, params: dict) -> Ite
     client = mlflow.MlflowClient()
     experiment_id = client.get_experiment_by_name(experiment).experiment_id
     client.set_experiment_tag(experiment_id, "mlflow.experimentKind", "custom_model_development")
-    with mlflow.start_run(run_name=args.run_name):
+    if started is None:
+        active = mlflow.start_run(run_name=args.run_name)
+    else:
+        from mlflow.tracking.context.registry import resolve_tags
+
+        created = client.create_run(experiment_id, start_time=int(started * 1000), tags=resolve_tags(),
+                                    run_name=args.run_name)  # fmt: skip
+        active = mlflow.start_run(run_id=created.info.run_id)
+    with active:
         mlflow.log_params(params)
         run = Run(mlflow)
         yield run

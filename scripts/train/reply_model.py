@@ -13,6 +13,7 @@ import gc
 import json
 import random
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -63,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--lr", type=float, default=2e-4, help="learning rate")
     tracking.add_arguments(parser)
     args = parser.parse_args(argv)
+    begun = time.time()
     config = load_config()
     apply_environment(config)
     if not args.no_mlflow:
@@ -147,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     save_metrics(reports, "reply", scores)
     params = {"base_model": llm.MODEL, "steps": args.steps, "batch_size": args.batch, "learning_rate": args.lr,
               "lora_rank": 16, "seed": config.seed, "train_examples": len(train)}
-    with tracking.training_run(args, "reply-model", params) as run:
+    with tracking.training_run(args, "reply-model", params, started=begun) as run:
         for step in range(9, len(losses), 10):
             run.step(step + 1, {"train_loss": sum(losses[step - 9 : step + 1]) / 10})
         run.results(scores)

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -41,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-false-alarms", type=float, default=MAX_FALSE_ALARMS)
     tracking.add_arguments(parser)
     args = parser.parse_args(argv)
+    begun = time.time()
     config = load_config()
     apply_environment(config)
     ds = dataset.load(config)
@@ -81,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     save_metrics(reports, "escalation", {"results": results, "threshold": threshold})
     params = {"model": "character n-grams + logistic regression", "C": args.strength,
               "max_false_alarms": args.max_false_alarms, "seed": config.seed, "train_sentences": len(parts["train"])}
-    with tracking.training_run(args, "urgent-detector", params) as run:
+    with tracking.training_run(args, "urgent-detector", params, started=begun) as run:
         run.results({"test": results, "threshold": threshold})
         run.files(output, folder="model")
         run.files(reports / "escalation.md", folder="reports")

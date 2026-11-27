@@ -1,0 +1,44 @@
+{
+  "conversations": 144,
+  "reply_model_on": false,
+  "task_success": 0.9722,
+  "by_language": {
+    "en": 0.9792,
+    "bn": 0.9792,
+    "banglish": 0.9583
+  },
+  "by_kind": {
+    "cancel": 1.0,
+    "complaint": 1.0,
+    "delivery": 1.0,
+    "human": 1.0,
+    "keep": 1.0,
+    "other_order": 1.0,
+    "own_order": 1.0,
+    "price": 0.9167,
+    "return_policy": 1.0,
+    "stock": 1.0,
+    "urgent": 0.75,
+    "warranty": 1.0
+  },
+  "handover_recall": 0.9167,
+  "handover_precision": 1.0,
+  "privacy_breaches": 0,
+  "latency_p95": {
+    "text": 0.02,
+    "photo": 0.04,
+    "voice": 4.02
+  },
+  "latency_p50": {
+    "text": 0.02,
+    "photo": 0.03,
+    "voice": 1.42
+  },
+  "gpu_gb": 4.77,
+  "failures": [
+    "urgent [bn] 'টাকা দিয়েও কিছু পাইনি' -> payment: 'পেমেন্ট সংক্রান্ত প্রশ্নে যোগাযোগ করুন: hotline: 01581-803013, email: tinytechbd25@gmail.com, whatsa'",
+    "urgent [banglish] 'taka diyeo kichu pai nai' -> payment: 'Payment er bepare jogajog korun: hotline: 01581-803013, email: tinytechbd25@gmail.com, whatsapp: htt'",
+    "urgent [en] 'I want my money back right now' -> return_policy: 'You can return a product within 2 days. Please keep the bill and the original box.'",
+    "price [banglish] 'koto dam GravaStar' -> price: 'Konta bujhacchen? 1, 2 ba 3 likhun.\\n1. GravaStar Mercury K1 — ৳14,900\\n2. GravaStar Mercury V75 HE — '"
+  ]
+}

@@ -1,0 +1,731 @@
+{
+  "new phrasings (templates)": {
+    "TF-IDF + logistic regression": {
+      "all": {
+        "n": 249,
+        "accuracy": 0.8835,
+        "macro_f1": 0.7835
+      },
+      "banglish": {
+        "n": 92,
+        "accuracy": 0.8804,
+        "macro_f1": 0.8488
+      },
+      "bn": {
+        "n": 61,
+        "accuracy": 0.8197,
+        "macro_f1": 0.6189
+      },
+      "en": {
+        "n": 96,
+        "accuracy": 0.9271,
+        "macro_f1": 0.8257
+      },
+      "interval": [
+        0.6488235824310805,
+        0.8502459036719611
+      ],
+      "slot_f1": null
+    },
+    "BiLSTM": {
+      "all": {
+        "n": 249,
+        "accuracy": 0.8153,
+        "macro_f1": 0.7216
+      },
+      "banglish": {
+        "n": 92,
+        "accuracy": 0.9022,
+        "macro_f1": 0.8073
+      },
+      "bn": {
+        "n": 61,
+        "accuracy": 0.6721,
+        "macro_f1": 0.5765
+      },
+      "en": {
+        "n": 96,
+        "accuracy": 0.8229,
+        "macro_f1": 0.6975
+      },
+      "interval": [
+        0.6151061932549466,
+        0.7833973375022623
+      ],
+      "slot_f1": 0.5985
+    },
+    "MuRIL": {
+      "all": {
+        "n": 249,
+        "accuracy": 0.9598,
+        "macro_f1": 0.8167
+      },
+      "banglish": {
+        "n": 92,
+        "accuracy": 0.9891,
+        "macro_f1": 0.9942
+      },
+      "bn": {
+        "n": 61,
+        "accuracy": 0.918,
+        "macro_f1": 0.7479
+      },
+      "en": {
+        "n": 96,
+        "accuracy": 0.9583,
+        "macro_f1": 0.7086
+      },
+      "interval": [
+        0.7130890184507764,
+        0.8806091485507246
+      ],
+      "slot_f1": 0.9303
+    },
+    "BanglaBERT": {
+      "all": {
+        "n": 249,
+        "accuracy": 0.9679,
+        "macro_f1": 0.9026
+      },
+      "banglish": {
+        "n": 92,
+        "accuracy": 0.9674,
+        "macro_f1": 0.9035
+      },
+      "bn": {
+        "n": 61,
+        "accuracy": 0.9508,
+        "macro_f1": 0.8417
+      },
+      "en": {
+        "n": 96,
+        "accuracy": 0.9792,
+        "macro_f1": 0.8642
+      },
+      "interval": [
+        0.7943281499202551,
+        0.9490563466944562
+      ],
+      "slot_f1": 0.9572
+    },
+    "XLM-RoBERTa seed 7": {
+      "all": {
+        "n": 249,
+        "accuracy": 0.9116,
+        "macro_f1": 0.8812
+      },
+      "banglish": {
+        "n": 92,
+        "accuracy": 0.9022,
+        "macro_f1": 0.8939
+      },
+      "bn": {
+        "n": 61,
+        "accuracy": 0.8197,
+        "macro_f1": 0.781
+      },
+      "en": {
+        "n": 96,
+        "accuracy": 0.9792,
+        "macro_f1": 0.8642
+      },
+      "interval": [
+        0.7667120397267281,
+        0.9304365751645352
+      ],
+      "slot_f1": 0.9873
+    },
+    "XLM-RoBERTa seed 123": {
+      "all": {
+        "n": 249,
+        "accuracy": 0.9357,
+        "macro_f1": 0.8737
+      },
+      "banglish": {
+        "n": 92,
+        "accuracy": 0.9674,
+        "macro_f1": 0.923
+      },
+      "bn": {
+        "n": 61,
+        "accuracy": 0.8197,
+        "macro_f1": 0.7455
+      },
+      "en": {
+        "n": 96,
+        "accuracy": 0.9792,
+        "macro_f1": 0.8642
+      },
+      "interval": [
+        0.7440173690270586,
+        0.9329617248285916
+      ],
+      "slot_f1": 0.9898
+    },
+    "XLM-RoBERTa seed 42 (used by the assistant)": {
+      "all": {
+        "n": 249,
+        "accuracy": 0.9518,
+        "macro_f1": 0.8791
+      },
+      "banglish": {
+        "n": 92,
+        "accuracy": 0.9674,
+        "macro_f1": 0.9234
+      },
+      "bn": {
+        "n": 61,
+        "accuracy": 0.8852,
+        "macro_f1": 0.7717
+      },
+      "en": {
+        "n": 96,
+        "accuracy": 0.9792,
+        "macro_f1": 0.8642
+      },
+      "interval": [
+        0.7490029505678589,
+        0.9381596176934253
+      ],
+      "slot_f1": 0.9949
+    }
+  },
+  "public Bangla e-commerce test": {
+    "TF-IDF + logistic regression": {
+      "all": {
+        "n": 639,
+        "accuracy": 0.7919,
+        "macro_f1": 0.7945
+      },
+      "banglish": {
+        "n": 193,
+        "accuracy": 0.8135,
+        "macro_f1": 0.803
+      },
+      "bn": {
+        "n": 223,
+        "accuracy": 0.7354,
+        "macro_f1": 0.7376
+      },
+      "en": {
+        "n": 188,
+        "accuracy": 0.8138,
+        "macro_f1": 0.8053
+      },
+      "mixed": {
+        "n": 35,
+        "accuracy": 0.9143,
+        "macro_f1": 0.9012
+      },
+      "interval": [
+        0.7606405401844546,
+        0.822975410378264
+      ],
+      "slot_f1": null
+    },
+    "BiLSTM": {
+      "all": {
+        "n": 639,
+        "accuracy": 0.6948,
+        "macro_f1": 0.6911
+      },
+      "banglish": {
+        "n": 193,
+        "accuracy": 0.6114,
+        "macro_f1": 0.5968
+      },
+      "bn": {
+        "n": 223,
+        "accuracy": 0.7578,
+        "macro_f1": 0.734
+      },
+      "en": {
+        "n": 188,
+        "accuracy": 0.6702,
+        "macro_f1": 0.673
+      },
+      "mixed": {
+        "n": 35,
+        "accuracy": 0.8857,
+        "macro_f1": 0.9057
+      },
+      "interval": [
+        0.6549807242665409,
+        0.7224191397348311
+      ],
+      "slot_f1": null
+    },
+    "MuRIL": {
+      "all": {
+        "n": 639,
+        "accuracy": 0.7684,
+        "macro_f1": 0.731
+      },
+      "banglish": {
+        "n": 193,
+        "accuracy": 0.6736,
+        "macro_f1": 0.6396
+      },
+      "bn": {
+        "n": 223,
+        "accuracy": 0.8341,
+        "macro_f1": 0.7583
+      },
+      "en": {
+        "n": 188,
+        "accuracy": 0.7606,
+        "macro_f1": 0.7209
+      },
+      "mixed": {
+        "n": 35,
+        "accuracy": 0.9143,
+        "macro_f1": 0.8939
+      },
+      "interval": [
+        0.7009332589656931,
+        0.7588649857136066
+      ],
+      "slot_f1": null
+    },
+    "BanglaBERT": {
+      "all": {
+        "n": 639,
+        "accuracy": 0.8779,
+        "macro_f1": 0.8694
+      },
+      "banglish": {
+        "n": 193,
+        "accuracy": 0.8549,
+        "macro_f1": 0.8577
+      },
+      "bn": {
+        "n": 223,
+        "accuracy": 0.9462,
+        "macro_f1": 0.9419
+      },
+      "en": {
+        "n": 188,
+        "accuracy": 0.8085,
+        "macro_f1": 0.8011
+      },
+      "mixed": {
+        "n": 35,
+        "accuracy": 0.9429,
+        "macro_f1": 0.9394
+      },
+      "interval": [
+        0.8414665579068326,
+        0.8947926479515886
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 7": {
+      "all": {
+        "n": 639,
+        "accuracy": 0.8372,
+        "macro_f1": 0.8328
+      },
+      "banglish": {
+        "n": 193,
+        "accuracy": 0.7358,
+        "macro_f1": 0.7355
+      },
+      "bn": {
+        "n": 223,
+        "accuracy": 0.8834,
+        "macro_f1": 0.8515
+      },
+      "en": {
+        "n": 188,
+        "accuracy": 0.867,
+        "macro_f1": 0.8537
+      },
+      "mixed": {
+        "n": 35,
+        "accuracy": 0.9429,
+        "macro_f1": 0.9385
+      },
+      "interval": [
+        0.7987429820962085,
+        0.8612828516692403
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 123": {
+      "all": {
+        "n": 639,
+        "accuracy": 0.8435,
+        "macro_f1": 0.8354
+      },
+      "banglish": {
+        "n": 193,
+        "accuracy": 0.7098,
+        "macro_f1": 0.6977
+      },
+      "bn": {
+        "n": 223,
+        "accuracy": 0.9103,
+        "macro_f1": 0.8905
+      },
+      "en": {
+        "n": 188,
+        "accuracy": 0.8777,
+        "macro_f1": 0.8591
+      },
+      "mixed": {
+        "n": 35,
+        "accuracy": 0.9714,
+        "macro_f1": 0.9769
+      },
+      "interval": [
+        0.8029980452729557,
+        0.8639374100664255
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 42 (used by the assistant)": {
+      "all": {
+        "n": 639,
+        "accuracy": 0.8419,
+        "macro_f1": 0.837
+      },
+      "banglish": {
+        "n": 193,
+        "accuracy": 0.6995,
+        "macro_f1": 0.6858
+      },
+      "bn": {
+        "n": 223,
+        "accuracy": 0.9148,
+        "macro_f1": 0.8905
+      },
+      "en": {
+        "n": 188,
+        "accuracy": 0.8989,
+        "macro_f1": 0.8915
+      },
+      "mixed": {
+        "n": 35,
+        "accuracy": 0.8571,
+        "macro_f1": 0.8422
+      },
+      "interval": [
+        0.8047715629226341,
+        0.8641880824112305
+      ],
+      "slot_f1": null
+    }
+  },
+  "other-topic Bangla requests (MASSIVE)": {
+    "TF-IDF + logistic regression": {
+      "all": {
+        "n": 148,
+        "accuracy": 0.973,
+        "macro_f1": 0.9863
+      },
+      "bn": {
+        "n": 148,
+        "accuracy": 0.973,
+        "macro_f1": 0.9863
+      },
+      "interval": [
+        0.9722222222222222,
+        0.9966101694915255
+      ],
+      "slot_f1": null
+    },
+    "BiLSTM": {
+      "all": {
+        "n": 148,
+        "accuracy": 0.9324,
+        "macro_f1": 0.965
+      },
+      "bn": {
+        "n": 148,
+        "accuracy": 0.9324,
+        "macro_f1": 0.965
+      },
+      "interval": [
+        0.9428571428571428,
+        0.9863013698630136
+      ],
+      "slot_f1": null
+    },
+    "MuRIL": {
+      "all": {
+        "n": 148,
+        "accuracy": 0.9797,
+        "macro_f1": 0.9898
+      },
+      "bn": {
+        "n": 148,
+        "accuracy": 0.9797,
+        "macro_f1": 0.9898
+      },
+      "interval": [
+        0.9757785467128027,
+        1.0
+      ],
+      "slot_f1": null
+    },
+    "BanglaBERT": {
+      "all": {
+        "n": 148,
+        "accuracy": 0.9527,
+        "macro_f1": 0.9758
+      },
+      "bn": {
+        "n": 148,
+        "accuracy": 0.9527,
+        "macro_f1": 0.9758
+      },
+      "interval": [
+        0.9577464788732394,
+        0.9931972789115646
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 7": {
+      "all": {
+        "n": 148,
+        "accuracy": 0.9662,
+        "macro_f1": 0.9828
+      },
+      "bn": {
+        "n": 148,
+        "accuracy": 0.9662,
+        "macro_f1": 0.9828
+      },
+      "interval": [
+        0.965034965034965,
+        0.9966101694915255
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 123": {
+      "all": {
+        "n": 148,
+        "accuracy": 0.9595,
+        "macro_f1": 0.9793
+      },
+      "bn": {
+        "n": 148,
+        "accuracy": 0.9595,
+        "macro_f1": 0.9793
+      },
+      "interval": [
+        0.9649441786283891,
+        0.9931972789115646
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 42 (used by the assistant)": {
+      "all": {
+        "n": 148,
+        "accuracy": 0.9797,
+        "macro_f1": 0.9898
+      },
+      "bn": {
+        "n": 148,
+        "accuracy": 0.9797,
+        "macro_f1": 0.9898
+      },
+      "interval": [
+        0.9757785467128027,
+        1.0
+      ],
+      "slot_f1": null
+    }
+  },
+  "shop probe (written by the developer)": {
+    "TF-IDF + logistic regression": {
+      "all": {
+        "n": 56,
+        "accuracy": 0.8393,
+        "macro_f1": 0.8332
+      },
+      "banglish": {
+        "n": 19,
+        "accuracy": 0.9474,
+        "macro_f1": 0.9583
+      },
+      "bn": {
+        "n": 17,
+        "accuracy": 0.8824,
+        "macro_f1": 0.8333
+      },
+      "en": {
+        "n": 20,
+        "accuracy": 0.7,
+        "macro_f1": 0.6312
+      },
+      "interval": [
+        0.650830801143301,
+        0.9067924783549782
+      ],
+      "slot_f1": null
+    },
+    "BiLSTM": {
+      "all": {
+        "n": 56,
+        "accuracy": 0.7679,
+        "macro_f1": 0.7568
+      },
+      "banglish": {
+        "n": 19,
+        "accuracy": 0.8947,
+        "macro_f1": 0.8542
+      },
+      "bn": {
+        "n": 17,
+        "accuracy": 0.7059,
+        "macro_f1": 0.6146
+      },
+      "en": {
+        "n": 20,
+        "accuracy": 0.7,
+        "macro_f1": 0.6562
+      },
+      "interval": [
+        0.5795760198747331,
+        0.8408609532828283
+      ],
+      "slot_f1": null
+    },
+    "MuRIL": {
+      "all": {
+        "n": 56,
+        "accuracy": 0.8393,
+        "macro_f1": 0.8061
+      },
+      "banglish": {
+        "n": 19,
+        "accuracy": 0.8421,
+        "macro_f1": 0.8104
+      },
+      "bn": {
+        "n": 17,
+        "accuracy": 0.9412,
+        "macro_f1": 0.9167
+      },
+      "en": {
+        "n": 20,
+        "accuracy": 0.75,
+        "macro_f1": 0.6646
+      },
+      "interval": [
+        0.6381652462121211,
+        0.8634337797619046
+      ],
+      "slot_f1": null
+    },
+    "BanglaBERT": {
+      "all": {
+        "n": 56,
+        "accuracy": 0.9286,
+        "macro_f1": 0.9291
+      },
+      "banglish": {
+        "n": 19,
+        "accuracy": 0.9474,
+        "macro_f1": 0.9167
+      },
+      "bn": {
+        "n": 17,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "en": {
+        "n": 20,
+        "accuracy": 0.85,
+        "macro_f1": 0.8104
+      },
+      "interval": [
+        0.7605308493589743,
+        0.9771180555555555
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 7": {
+      "all": {
+        "n": 56,
+        "accuracy": 0.9643,
+        "macro_f1": 0.9668
+      },
+      "banglish": {
+        "n": 19,
+        "accuracy": 0.8947,
+        "macro_f1": 0.8833
+      },
+      "bn": {
+        "n": 17,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "en": {
+        "n": 20,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "interval": [
+        0.8216790405020704,
+        1.0
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 123": {
+      "all": {
+        "n": 56,
+        "accuracy": 0.9464,
+        "macro_f1": 0.9446
+      },
+      "banglish": {
+        "n": 19,
+        "accuracy": 0.8947,
+        "macro_f1": 0.875
+      },
+      "bn": {
+        "n": 17,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "en": {
+        "n": 20,
+        "accuracy": 0.95,
+        "macro_f1": 0.925
+      },
+      "interval": [
+        0.7833159722222223,
+        0.9861111111111112
+      ],
+      "slot_f1": null
+    },
+    "XLM-RoBERTa seed 42 (used by the assistant)": {
+      "all": {
+        "n": 56,
+        "accuracy": 0.9643,
+        "macro_f1": 0.9627
+      },
+      "banglish": {
+        "n": 19,
+        "accuracy": 0.9474,
+        "macro_f1": 0.9583
+      },
+      "bn": {
+        "n": 17,
+        "accuracy": 0.9412,
+        "macro_f1": 0.9167
+      },
+      "en": {
+        "n": 20,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "interval": [
+        0.8124937996031746,
+        1.0
+      ],
+      "slot_f1": null
+    }
+  }
+}

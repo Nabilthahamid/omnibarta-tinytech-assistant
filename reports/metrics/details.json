@@ -1,0 +1,168 @@
+{
+  "harder messages (developer-written)": {
+    "rules only": {
+      "product": {
+        "n": 17,
+        "correct": 17,
+        "exact": 11,
+        "false": 0,
+        "empty": 40
+      },
+      "category": {
+        "n": 28,
+        "correct": 24,
+        "false": 0,
+        "empty": 29
+      },
+      "budget": {
+        "n": 14,
+        "correct": 5,
+        "false": 0,
+        "empty": 43
+      },
+      "order": {
+        "n": 8,
+        "correct": 6,
+        "false": 0,
+        "empty": 49
+      }
+    },
+    "model + rules backup": {
+      "product": {
+        "n": 17,
+        "correct": 17,
+        "exact": 11,
+        "false": 0,
+        "empty": 40
+      },
+      "category": {
+        "n": 28,
+        "correct": 24,
+        "false": 0,
+        "empty": 29
+      },
+      "budget": {
+        "n": 14,
+        "correct": 12,
+        "false": 0,
+        "empty": 43
+      },
+      "order": {
+        "n": 8,
+        "correct": 8,
+        "false": 0,
+        "empty": 49
+      }
+    },
+    "model only": {
+      "product": {
+        "n": 17,
+        "correct": 17,
+        "exact": 11,
+        "false": 0,
+        "empty": 40
+      },
+      "category": {
+        "n": 28,
+        "correct": 18,
+        "false": 0,
+        "empty": 29
+      },
+      "budget": {
+        "n": 14,
+        "correct": 10,
+        "false": 0,
+        "empty": 43
+      },
+      "order": {
+        "n": 8,
+        "correct": 7,
+        "false": 0,
+        "empty": 49
+      }
+    }
+  },
+  "new template phrasings": {
+    "rules only": {
+      "product": {
+        "n": 48,
+        "correct": 47,
+        "exact": 38,
+        "false": 7,
+        "empty": 60
+      },
+      "category": {
+        "n": 42,
+        "correct": 42,
+        "false": 7,
+        "empty": 66
+      },
+      "budget": {
+        "n": 18,
+        "correct": 18,
+        "false": 0,
+        "empty": 90
+      },
+      "order": {
+        "n": 18,
+        "correct": 18,
+        "false": 0,
+        "empty": 90
+      }
+    },
+    "model + rules backup": {
+      "product": {
+        "n": 48,
+        "correct": 47,
+        "exact": 38,
+        "false": 7,
+        "empty": 60
+      },
+      "category": {
+        "n": 42,
+        "correct": 42,
+        "false": 7,
+        "empty": 66
+      },
+      "budget": {
+        "n": 18,
+        "correct": 18,
+        "false": 0,
+        "empty": 90
+      },
+      "order": {
+        "n": 18,
+        "correct": 18,
+        "false": 0,
+        "empty": 90
+      }
+    },
+    "model only": {
+      "product": {
+        "n": 48,
+        "correct": 46,
+        "exact": 37,
+        "false": 0,
+        "empty": 60
+      },
+      "category": {
+        "n": 42,
+        "correct": 42,
+        "false": 0,
+        "empty": 66
+      },
+      "budget": {
+        "n": 18,
+        "correct": 18,
+        "false": 0,
+        "empty": 90
+      },
+      "order": {
+        "n": 18,
+        "correct": 18,
+        "false": 0,
+        "empty": 90
+      }
+    }
+  }
+}

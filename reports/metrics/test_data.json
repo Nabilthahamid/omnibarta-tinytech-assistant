@@ -1,0 +1,78 @@
+{
+  "public Bangla e-commerce test": {
+    "all": {
+      "n": 639,
+      "accuracy": 0.8419,
+      "macro_f1": 0.837
+    },
+    "banglish": {
+      "n": 193,
+      "accuracy": 0.6995,
+      "macro_f1": 0.6858
+    },
+    "bn": {
+      "n": 223,
+      "accuracy": 0.9148,
+      "macro_f1": 0.8905
+    },
+    "en": {
+      "n": 188,
+      "accuracy": 0.8989,
+      "macro_f1": 0.8915
+    },
+    "mixed": {
+      "n": 35,
+      "accuracy": 0.8571,
+      "macro_f1": 0.8422
+    }
+  },
+  "other-topic Bangla requests (MASSIVE)": {
+    "all": {
+      "n": 148,
+      "accuracy": 0.9797,
+      "macro_f1": 0.9898
+    },
+    "bn": {
+      "n": 148,
+      "accuracy": 0.9797,
+      "macro_f1": 0.9898
+    }
+  },
+  "public_messages": {
+    "scores": {
+      "all": {
+        "n": 290,
+        "accuracy": 0.6138,
+        "macro_f1": 0.8355
+      },
+      "en": {
+        "n": 290,
+        "accuracy": 0.6138,
+        "macro_f1": 0.8355
+      }
+    },
+    "per_intent": {
+      "greet": [
+        23,
+        30
+      ],
+      "order_status": [
+        27,
+        30
+      ],
+      "out_of_scope": [
+        99,
+        200
+      ],
+      "thanks": [
+        29,
+        30
+      ]
+    }
+  },
+  "public_photos": {
+    "n": 299,
+    "wrongly_sure": 0.0,
+    "not_found": 0.9732
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "Qwen2.5-1.5B-Instruct, untrained": {
+    "all": {
+      "n": 240,
+      "passes_fact_check": 0.2375,
+      "adds_unsupported_fact": 0.2333,
+      "wrong_script": 0.0125,
+      "rouge_l": 0.1964
+    },
+    "bn": {
+      "n": 80,
+      "passes_fact_check": 0.0625,
+      "adds_unsupported_fact": 0.375,
+      "wrong_script": 0.0375,
+      "rouge_l": 0.1178
+    },
+    "en": {
+      "n": 80,
+      "passes_fact_check": 0.3625,
+      "adds_unsupported_fact": 0.1625,
+      "wrong_script": 0.0,
+      "rouge_l": 0.3086
+    },
+    "banglish": {
+      "n": 80,
+      "passes_fact_check": 0.2875,
+      "adds_unsupported_fact": 0.1625,
+      "wrong_script": 0.0,
+      "rouge_l": 0.163
+    }
+  },
+  "fine-tuned (QLoRA)": {
+    "all": {
+      "n": 240,
+      "passes_fact_check": 1.0,
+      "adds_unsupported_fact": 0.0,
+      "wrong_script": 0.0,
+      "rouge_l": 0.736
+    },
+    "bn": {
+      "n": 80,
+      "passes_fact_check": 1.0,
+      "adds_unsupported_fact": 0.0,
+      "wrong_script": 0.0,
+      "rouge_l": 0.7223
+    },
+    "en": {
+      "n": 80,
+      "passes_fact_check": 1.0,
+      "adds_unsupported_fact": 0.0,
+      "wrong_script": 0.0,
+      "rouge_l": 0.7279
+    },
+    "banglish": {
+      "n": 80,
+      "passes_fact_check": 1.0,
+      "adds_unsupported_fact": 0.0,
+      "wrong_script": 0.0,
+      "rouge_l": 0.7578
+    }
+  }
+}

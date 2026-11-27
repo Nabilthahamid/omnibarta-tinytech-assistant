@@ -1,0 +1,12 @@
+# Data, models, environments, tools and secrets
+/data/
+/checkpoints/
+/.venv/
+/.hf/
+/.tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.pem
+*.key

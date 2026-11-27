@@ -1,0 +1,117 @@
+# Intents of the TinyTech support assistant, with training templates in three language styles.
+# {product} = a product name, {category} = a product type, {order} = an order id, {price} = an amount.
+# These templates were written for this project; they are NOT real customer messages.
+intents:
+  greet:
+    en: ["hello", "hi there", "hey", "good morning", "good evening", "hi, I need help", "hello, anyone there?", "assalamu alaikum", "hey tinytech", "hi team"]
+    bn: ["হ্যালো", "আসসালামু আলাইকুম", "নমস্কার", "শুভ সকাল", "শুভ সন্ধ্যা", "ভাই আছেন?", "হাই, একটু সাহায্য লাগবে", "কেউ আছেন?", "সালাম ভাই", "হ্যালো টাইনিটেক"]
+    banglish: ["hello vai", "assalamualaikum", "salam", "vai achen?", "hi, ektu help lagbe", "hello keu achen", "kemon achen", "shuvo sokal", "vaiya hello", "hi apu"]
+  thanks:
+    en: ["thank you", "thanks a lot", "thanks for the help", "great, thanks", "ok thank you", "much appreciated", "that was helpful", "thanks, bye", "bye", "see you"]
+    bn: ["ধন্যবাদ", "অনেক ধন্যবাদ", "সাহায্য করার জন্য ধন্যবাদ", "ঠিক আছে ধন্যবাদ", "আচ্ছা ভাই ধন্যবাদ", "বিদায়", "আল্লাহ হাফেজ", "ভালো থাকবেন", "খুব উপকার হলো", "ওকে থ্যাংকস"]
+    banglish: ["dhonnobad", "thanks vai", "onek dhonnobad", "ok thanks", "accha thik ache thanks", "allah hafez", "bye vai", "valo thakben", "onek help holo", "ok vai dhonnobad"]
+  product_search:
+    en: ["do you have {category}?", "show me {category}", "I am looking for a {category}", "what {category} do you sell?", "any {category} under {price}?", "suggest a {category}", "I want to buy a {category}", "show {category} below {price} taka", "which {category} are available?", "recommend a good {category} within {price}", "list your {category}", "need a new {category}"]
+    bn: ["আপনাদের কাছে {category} আছে?", "{category} দেখান", "আমি একটা {category} খুঁজছি", "কী কী {category} আছে?", "{price} টাকার মধ্যে {category} আছে?", "একটা ভালো {category} সাজেস্ট করুন", "{category} কিনতে চাই", "{price} টাকার নিচে {category} দেখাও", "{category} এর কালেকশন দেখতে চাই", "আমার একটা {category} লাগবে", "ভালো {category} কোনগুলো আছে?", "{category} আছে কি?"]
+    banglish: ["{category} ache?", "{category} dekhao", "ami ekta {category} khujchi", "ki ki {category} ache", "{price} takar moddhe {category} ache?", "ekta valo {category} suggest koren", "{category} kinte chai", "{price} er niche {category} dekhan", "apnader kache {category} ache naki", "amar ekta {category} lagbe", "valo {category} konta", "{category} er collection dekhte chai"]
+  product_details:
+    en: ["tell me about {product}", "details of {product}", "what are the features of {product}?", "specifications of {product}", "show me {product}", "I want to know about {product}", "{product} details please", "what is {product} like?", "give me information on {product}", "does {product} support bluetooth?", "what is the battery of {product}", "{product}"]
+    bn: ["{product} সম্পর্কে বলুন", "{product} এর বিস্তারিত জানতে চাই", "{product} এর ফিচার কী?", "{product} এর স্পেসিফিকেশন দিন", "{product} দেখান", "{product} কেমন?", "{product} এর ডিটেইলস দেন", "{product} নিয়ে তথ্য দিন", "{product} তে কি ব্লুটুথ আছে?", "{product} এর ব্যাটারি কত?", "ভাই {product} টা কেমন হবে?", "{product} সম্বন্ধে জানান"]
+    banglish: ["{product} er details bolo", "{product} somporke bolen", "{product} er feature ki", "{product} er specification den", "{product} dekhan", "{product} kemon", "{product} er bistarito janan", "{product} te ki bluetooth ache", "{product} er battery koto", "vai {product} ta kemon hobe", "{product} niye info den", "{product} er details chai"]
+  price:
+    en: ["what is the price of {product}?", "how much is {product}?", "{product} price", "cost of {product}", "price please for {product}", "how much does {product} cost", "what's the price", "how much is it?", "how much for this one?", "tell me the price of this", "what is the rate of {product}", "{product} how much"]
+    bn: ["{product} এর দাম কত?", "{product} কত টাকা?", "{product} এর মূল্য কত", "দাম কত?", "এটার দাম কত?", "এইটা কত টাকা?", "{product} এর প্রাইস জানান", "ভাই {product} কত?", "এটা কত পড়বে?", "{product} এর দামটা বলুন", "এর মূল্য কত টাকা?", "প্রাইস কত"]
+    banglish: ["{product} er dam koto", "{product} koto taka", "{product} er price koto", "dam koto?", "eta koto taka", "eitar dam koto", "{product} price koto vai", "vai {product} koto", "eta koto porbe", "price ta bolen", "er dam koto", "koto dam {product}"]
+  stock:
+    en: ["is {product} in stock?", "is {product} available?", "do you have {product} right now?", "availability of {product}", "is it in stock?", "is this one available?", "can I get {product} today", "{product} stock?", "is the black one available?", "do you still have {product}", "is {product} sold out?", "which colours of {product} are available?"]
+    bn: ["{product} স্টকে আছে?", "{product} কি পাওয়া যাবে?", "{product} এখন আছে?", "এটা স্টকে আছে?", "এইটা কি এভেইলেবল?", "{product} এর কোন কোন কালার আছে?", "কালো রঙেরটা আছে?", "{product} কি শেষ হয়ে গেছে?", "ভাই {product} আছে নাকি?", "এটা পাওয়া যাবে?", "{product} এর স্টক আছে কি", "কী কী রঙ আছে?"]
+    banglish: ["{product} stock e ache?", "{product} ki paoa jabe", "{product} ekhon ache?", "eta stock e ache?", "eta available?", "{product} er kon kon color ache", "black color ta ache?", "{product} ki shesh", "vai {product} ache naki", "eta paoa jabe", "{product} available ache ki", "ki ki color ache"]
+  return_policy:
+    en: ["can I return a product?", "what is your return policy?", "how many days to return?", "I want to return my order", "how do I return an item?", "is return possible?", "can I exchange it?", "return rules please", "what do I need for a return?", "can I send it back?", "refund policy", "can I get my money back?"]
+    bn: ["পণ্য ফেরত দেওয়া যাবে?", "আপনাদের রিটার্ন পলিসি কী?", "কত দিনের মধ্যে ফেরত দিতে হবে?", "আমি প্রোডাক্ট ফেরত দিতে চাই", "কীভাবে রিটার্ন করব?", "রিটার্ন করা যাবে?", "এক্সচেঞ্জ করা যাবে?", "ফেরত দিতে কী কী লাগবে?", "টাকা ফেরত পাব?", "রিটার্নের নিয়ম বলুন", "জিনিসটা ফেরত নিবেন?", "বদলে দেওয়া যাবে?"]
+    banglish: ["return kora jabe?", "return policy ki", "koto diner moddhe return korte hobe", "ami product ferot dite chai", "kivabe return korbo", "exchange kora jabe", "return korte ki ki lagbe", "taka ferot pabo?", "return er niyom bolen", "jinish ta ferot niben?", "change kore deya jabe", "ferot deya jay?"]
+  warranty:
+    en: ["what is the warranty?", "how long is the warranty?", "does {product} have warranty?", "warranty period of {product}", "is there any guarantee?", "how many months warranty", "warranty on this?", "do you give warranty", "warranty details please", "what if it stops working?", "guarantee period", "is this covered by warranty?", "does the {category} come with a guarantee?", "how many years is {product} covered?", "warranty for {category}", "if my {category} stops working is it covered?", "what guarantee comes with {product}?", "is there warranty on every {category}?", "{product} guarantee duration", "tell me the {category} warranty time"]
+    bn: ["ওয়ারেন্টি কত দিনের?", "{product} এর ওয়ারেন্টি আছে?", "ওয়ারেন্টি কতদিন?", "গ্যারান্টি আছে?", "এটার ওয়ারেন্টি কত?", "ওয়ারেন্টি দেন?", "কত মাসের ওয়ারেন্টি?", "নষ্ট হলে কী হবে?", "{product} এর গ্যারান্টি কত দিন", "ওয়ারেন্টির বিস্তারিত বলুন", "এতে কি ওয়ারেন্টি পাব?", "ওয়ারেন্টি সম্পর্কে জানতে চাই", "{category} এ কি গ্যারান্টি পাওয়া যায়?", "{product} কত বছরের ওয়ারেন্টি?", "{category} এর ওয়ারেন্টি কত?", "{category} নষ্ট হলে কি ওয়ারেন্টি পাব?", "{product} এর সাথে কী গ্যারান্টি আছে?", "সব {category} এ ওয়ারেন্টি থাকে?", "{product} এর ওয়ারেন্টির মেয়াদ কত", "{category} এর গ্যারান্টির সময় বলুন"]
+    banglish: ["warranty koto diner", "{product} er warranty ache?", "warranty koto din", "guarantee ache?", "etar warranty koto", "warranty den?", "koto masher warranty", "nosto hole ki hobe", "{product} er guarantee koto din", "warranty er details bolen", "ete ki warranty pabo", "warranty somporke jante chai", "{category} e ki guarantee pawa jay?", "{product} koy bochorer warranty", "{category} er warranty koto", "{category} nosto hole warranty pabo?", "{product} er sathe ki guarantee ache", "shob {category} e warranty thake?", "{product} er warranty meyad koto", "{category} er guarantee somoy bolen"]
+  delivery:
+    en: ["what is the delivery charge?", "how much is delivery?", "delivery fee outside Dhaka", "shipping cost inside Dhaka", "how much to deliver to Chittagong?", "delivery cost?", "do you charge for shipping?", "courier charge please", "delivery charge in Dhaka", "how much extra for delivery", "shipping fee?", "what do you charge to send it to Sylhet?", "how long does delivery take?", "when will I get it?", "delivery time?", "how many days for delivery", "can I get it tomorrow?", "how fast do you ship?", "when will it arrive if I order today", "delivery duration outside Dhaka", "how soon can you deliver", "estimated delivery time", "do you deliver same day?", "how many days to reach Khulna"]
+    bn: ["ডেলিভারি চার্জ কত?", "ডেলিভারি খরচ কত?", "ঢাকার বাইরে ডেলিভারি চার্জ কত?", "ঢাকার ভিতরে ডেলিভারি কত টাকা?", "চট্টগ্রামে পাঠাতে কত লাগবে?", "কুরিয়ার চার্জ কত?", "ডেলিভারিতে আলাদা টাকা লাগে?", "সিলেটে ডেলিভারি চার্জ কত", "ডেলিভারি ফি জানান", "শিপিং খরচ কত?", "ঢাকায় ডেলিভারি নিতে কত?", "ডেলিভারি কি ফ্রি?", "ডেলিভারি পেতে কত দিন লাগে?", "কবে পাব?", "ডেলিভারি সময় কত?", "কয় দিনে ডেলিভারি দেন?", "কালকে পাব?", "আজ অর্ডার দিলে কবে আসবে?", "ঢাকার বাইরে কত দিন লাগবে?", "কত তাড়াতাড়ি পাঠাতে পারবেন?", "ডেলিভারি হতে কতক্ষণ লাগবে", "খুলনায় যেতে কয় দিন?", "একই দিনে ডেলিভারি হয়?", "পার্সেল কবে পৌঁছাবে?"]
+    banglish: ["delivery charge koto", "delivery khoroch koto", "dhakar baire delivery charge koto", "dhakar vitore delivery koto taka", "chittagong e pathate koto lagbe", "courier charge koto", "delivery te alada taka lage?", "sylhet e delivery charge koto", "delivery fee janan", "shipping cost koto", "dhaka te delivery nite koto", "delivery ki free", "delivery pete koto din lage", "kobe pabo", "delivery time koto", "koy dine delivery den", "kalke pabo?", "aj order dile kobe asbe", "dhakar baire koto din lagbe", "koto taratari pathate parben", "delivery hote koto khon lagbe", "khulna te jete koy din", "same day delivery hoy?", "parcel kobe pouchabe"]
+  discount:
+    en: ["is there any discount?", "any offers right now?", "do you have a coupon code?", "can you reduce the price?", "any sale on {category}?", "what deals do you have", "is {product} on sale?", "give me some discount", "promo code please", "best price for {product}?", "any offer on {category}", "last price?"]
+    bn: ["কোনো ডিসকাউন্ট আছে?", "এখন কোনো অফার চলছে?", "কুপন কোড আছে?", "দাম একটু কমানো যাবে?", "{category} এ কোনো ছাড় আছে?", "কী কী অফার আছে?", "{product} এ কি ছাড় আছে?", "একটু ডিসকাউন্ট দেন", "প্রোমো কোড দিন", "শেষ দাম কত?", "{category} এর অফার জানান", "কম রাখা যাবে?"]
+    banglish: ["kono discount ache?", "ekhon kono offer cholche?", "coupon code ache?", "dam ektu komano jabe?", "{category} e kono char ache?", "ki ki offer ache", "{product} e ki discount ache", "ektu discount den", "promo code den", "last price koto", "{category} er offer janan", "kom rakha jabe?"]
+  order_status:
+    en: ["where is my order?", "track my order {order}", "what is the status of order {order}?", "has my order been shipped?", "order {order} status", "I want to track my parcel", "when will order {order} arrive", "check my order please", "is {order} delivered?", "any update on my order?", "my order {order}", "track {order}"]
+    bn: ["আমার অর্ডার কোথায়?", "অর্ডার {order} এর অবস্থা কী?", "আমার অর্ডার ট্র্যাক করতে চাই", "অর্ডার কি পাঠানো হয়েছে?", "{order} অর্ডারটা কোথায় আছে?", "পার্সেল কোথায় আছে?", "আমার অর্ডারের আপডেট দিন", "{order} কি ডেলিভারি হয়েছে?", "অর্ডারটা চেক করে দিন", "অর্ডার নম্বর {order}", "আমার অর্ডার এখনো পাইনি", "অর্ডার স্ট্যাটাস জানান"]
+    banglish: ["amar order kothay", "order {order} er status ki", "amar order track korte chai", "order ki pathano hoise?", "{order} order ta kothay ache", "parcel kothay", "amar order er update den", "{order} ki deliver hoise", "order ta check kore den", "order number {order}", "amar order ekhono painai", "order status janan"]
+  cancel_order:
+    en: ["cancel my order", "I want to cancel order {order}", "please cancel {order}", "can I cancel my order?", "cancel the order I placed", "I don't want it anymore, cancel it", "stop order {order}", "how to cancel an order", "cancel {order} please", "I need to cancel my purchase", "call off my order", "remove order {order}"]
+    bn: ["আমার অর্ডার বাতিল করুন", "অর্ডার {order} ক্যান্সেল করতে চাই", "{order} বাতিল করে দিন", "অর্ডার ক্যান্সেল করা যাবে?", "আমি আর নিতে চাই না, বাতিল করেন", "অর্ডারটা ক্যান্সেল করেন", "কীভাবে অর্ডার বাতিল করব?", "{order} অর্ডারটা লাগবে না", "অর্ডার বন্ধ করুন", "আমার কেনাকাটা বাতিল করতে চাই", "অর্ডার {order} ক্যান্সেল", "ভাই অর্ডারটা বাদ দেন"]
+    banglish: ["amar order cancel koren", "order {order} cancel korte chai", "{order} cancel kore den", "order cancel kora jabe?", "ami ar nibo na, cancel koren", "order ta cancel koren", "kivabe order cancel korbo", "{order} order ta lagbe na", "order batil koren", "amar order batil korte chai", "order {order} cancel", "vai order ta bad den"]
+  contact_human:
+    en: ["I want to talk to a person", "connect me to an agent", "can I speak to a human?", "give me your phone number", "customer care number please", "I need to talk to someone", "human agent please", "how can I contact you?", "call me", "let me chat with your staff", "your whatsapp number?", "transfer me to support"]
+    bn: ["মানুষের সাথে কথা বলতে চাই", "একজন এজেন্টের সাথে কথা বলান", "আপনাদের ফোন নম্বর দিন", "কাস্টমার কেয়ার নম্বর কত?", "কারো সাথে কথা বলা দরকার", "কীভাবে যোগাযোগ করব?", "আমাকে কল দিন", "আপনাদের হোয়াটসঅ্যাপ নম্বর?", "স্টাফের সাথে কথা বলব", "সাপোর্টে কানেক্ট করুন", "দোকানের নম্বরটা দেন", "লাইভ কারো সাথে কথা বলতে পারি?"]
+    banglish: ["manusher sathe kotha bolte chai", "agent er sathe kotha bolbo", "apnader phone number den", "customer care number koto", "karo sathe kotha bola dorkar", "kivabe jogajog korbo", "amake call den", "apnader whatsapp number?", "staff er sathe kotha bolbo", "support e connect koren", "shop er number ta den", "real karo sathe kotha bolte pari?"]
+  complaint:
+    en: ["I received a damaged product", "this is not working", "very bad service", "you sent me the wrong item", "my {product} is broken", "I am very disappointed", "the product stopped working after one day", "I want to file a complaint", "worst experience ever", "the box was empty", "I was charged twice", "nobody is replying to me"]
+    bn: ["নষ্ট প্রোডাক্ট পেয়েছি", "এটা কাজ করছে না", "খুব বাজে সার্ভিস", "ভুল জিনিস পাঠিয়েছেন", "আমার {product} ভেঙে গেছে", "আমি খুব বিরক্ত", "একদিন পরেই নষ্ট হয়ে গেছে", "অভিযোগ করতে চাই", "জঘন্য অভিজ্ঞতা", "বক্স খালি ছিল", "আমার থেকে দুইবার টাকা কেটেছে", "কেউ রিপ্লাই দিচ্ছে না"]
+    banglish: ["nosto product paisi", "eta kaj korche na", "khub baje service", "vul jinish pathaisen", "amar {product} venge geche", "ami khub birokto", "ek din porei nosto hoye gese", "complain korte chai", "joghonno experience", "box khali chilo", "amar theke duibar taka katse", "keu reply dicche na"]
+  payment:
+    en: ["how can I pay?", "do you accept bkash?", "is cash on delivery available?", "payment methods", "can I pay by card?", "do you take nagad", "can I pay in installments", "do I need to pay in advance?", "payment options please", "is EMI available?", "can I pay after receiving?", "how to make payment"]
+    bn: ["কীভাবে পেমেন্ট করব?", "বিকাশে পেমেন্ট করা যাবে?", "ক্যাশ অন ডেলিভারি আছে?", "পেমেন্ট পদ্ধতি কী কী?", "কার্ডে টাকা দেওয়া যাবে?", "নগদ নেন?", "কিস্তিতে কেনা যাবে?", "আগে টাকা দিতে হবে?", "পেমেন্ট অপশন বলুন", "হাতে পেয়ে টাকা দেওয়া যাবে?", "রকেটে পেমেন্ট হয়?", "ইএমআই আছে?"]
+    banglish: ["kivabe payment korbo", "bkash e payment kora jabe?", "cash on delivery ache?", "payment method ki ki", "card e taka deya jabe?", "nagad nen?", "kistite kena jabe", "age taka dite hobe?", "payment option bolen", "hate peye taka deya jabe?", "rocket e payment hoy?", "emi ache?"]
+  out_of_scope:
+    en: ["what is the weather today?", "tell me a joke", "who is the prime minister?", "solve this math problem", "what time is it", "write a poem", "do you sell cars?", "I want to book a flight", "what is your name?", "who won the match yesterday", "recommend a movie", "do you have rice?"]
+    bn: ["আজ আবহাওয়া কেমন?", "একটা কৌতুক বলো", "প্রধানমন্ত্রী কে?", "এই অংকটা করে দাও", "এখন কয়টা বাজে?", "একটা কবিতা লেখো", "আপনারা গাড়ি বিক্রি করেন?", "বিমানের টিকিট কাটতে চাই", "তোমার নাম কী?", "গতকাল খেলায় কে জিতল?", "একটা সিনেমার নাম বলো", "চাল পাওয়া যাবে?"]
+    banglish: ["aj weather kemon", "ekta joke bolo", "prime minister ke", "ei onko ta kore dao", "ekhon koyta baje", "ekta kobita lekho", "apnara gari bikri koren?", "biman er ticket katte chai", "tomar nam ki", "kalke khelay ke jitse", "ekta movie er nam bolo", "chal paoa jabe?"]
+
+# Words used to fill {category} in templates and to recognise product types in messages.
+# Keys must match the category names in the shop catalog.
+categories:
+  Mouse Pad: ["mouse pad", "mousepad", "mouse mat", "desk mat", "মাউস প্যাড", "মাউসপ্যাড"]
+  Mouse: ["mouse", "gaming mouse", "wireless mouse", "মাউস", "গেমিং মাউস"]
+  Keyboard Switches: ["switch", "switches", "keyboard switch", "সুইচ", "কিবোর্ড সুইচ"]
+  Keycaps: ["keycap", "keycaps", "key cap", "keycap set", "কিক্যাপ", "কীক্যাপ"]
+  Keyboard: ["keyboard", "mechanical keyboard", "কিবোর্ড", "কীবোর্ড", "মেকানিক্যাল কিবোর্ড"]
+  Gamepad: ["gamepad", "controller", "game controller", "joystick", "গেমপ্যাড", "কন্ট্রোলার", "জয়স্টিক"]
+  Headphone: ["headphone", "headset", "হেডফোন", "হেডসেট"]
+  Earbuds: ["earbuds", "earbud", "tws", "ইয়ারবাড", "ইয়ারবাডস"]
+  Earphone: ["earphone", "earphones", "ইয়ারফোন"]
+  Speaker: ["speaker", "bluetooth speaker", "স্পিকার"]
+  Power Adapter: ["charger", "adapter", "power adapter", "চার্জার", "অ্যাডাপ্টার"]
+  Power Cable: ["power cable", "cable", "ক্যাবল", "কেবল"]
+  Action Figures: ["action figure", "figure", "অ্যাকশন ফিগার", "ফিগার"]
+  Model Car: ["model car", "diecast car", "মডেল কার"]
+
+# Labels of the public datasets mapped to the intents above.
+label_map:
+  bangla_ecom:      # nafiullah/bangla-ecom-voice-decisions (CC BY-NC-SA 4.0)
+    agent_request: contact_human
+    complaint: complaint
+    discount_offer: discount
+    goodbye: thanks
+    greeting: greet
+    order_cancel: cancel_order
+    order_status: order_status
+    out_of_scope: out_of_scope
+    payment_issue: payment
+    price_inquiry: price
+    product_availability: stock
+    product_search: product_search
+    return_refund: return_policy
+    shipping_delivery: delivery
+    thanks: thanks
+  bitext:           # Bitext customer support (CDLA-Sharing 1.0); other labels are not used
+    cancel_order: cancel_order
+    complaint: complaint
+    contact_customer_service: contact_human
+    contact_human_agent: contact_human
+    check_payment_methods: payment
+    payment_issue: payment
+    delivery_options: delivery
+    delivery_period: delivery
+    track_order: order_status
+    check_refund_policy: return_policy
+    get_refund: return_policy

@@ -1,0 +1,43 @@
+# MLflow page for the OmniBarta training results: http://127.0.0.1:5000
+#
+#   docker compose up -d mlflow             start the page
+#   docker compose run --rm mlflow-import   load the saved results (run again after new training)
+#   docker compose down                     stop (the loaded results are kept)
+
+name: omnibarta
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts localhost:5000,127.0.0.1:5000,mlflow:5000
+    ports:
+      - "127.0.0.1:5000:5000"   # this computer only
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mlflow-import:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    profiles: ["tools"]         # runs only when asked for
+    command: python /project/scripts/evaluate/log_mlflow.py
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      GIT_PYTHON_REFRESH: quiet   # the image has no Git; this hides the warnings about it
+    volumes:
+      - ./scripts:/project/scripts:ro
+      - ./reports:/project/reports:ro
+      - ./checkpoints:/project/checkpoints:ro
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+volumes:
+  mlflow-data:

@@ -1,0 +1,8 @@
+{
+  "train": 8742,
+  "rejected": 2302,
+  "leaks": 0,
+  "bad_spans": 0,
+  "gaps": 9,
+  "photos": 844
+}

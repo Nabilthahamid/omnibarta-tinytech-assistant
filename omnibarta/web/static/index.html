@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>TinyTech Assistant</title>
+<style>
+:root{--bg:#f3f5f6;--card:#fff;--fg:#17212b;--muted:#5b6b78;--line:#d8dfe4;--me:#0b6b5d;--meText:#fff;--accent:#0b6b5d;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#10151a;--card:#19222a;--fg:#e6edf2;--muted:#9fb0bd;--line:#2b3843;--me:#12806f;--accent:#37b6a0;--warn:#f2c166;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{height:100dvh}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Segoe UI","Nirmala UI",sans-serif;display:flex;flex-direction:column}
+header{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1;min-width:180px}
+header small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+select,button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#log{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:860px;width:100%;margin:0 auto}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:var(--me);color:var(--meText);border-color:var(--me)}
+.msg img.upload{display:block;max-width:220px;max-height:220px;border-radius:8px;margin-bottom:6px}
+.note{font-size:12px;color:var(--muted);margin-top:6px}.warn{color:var(--warn)}
+.cards{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;white-space:normal}
+.card{width:160px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);text-decoration:none;color:var(--fg);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.card div{padding:8px;font-size:13px}.card b{display:block;margin-top:4px}.card s{color:var(--muted);font-weight:400;margin-left:4px}
+.card span{font-size:12px;color:var(--muted)}
+#chips{display:flex;gap:8px;flex-wrap:wrap}#chips button{font-size:13px;padding:6px 10px}
+form{border-top:1px solid var(--line);background:var(--card);padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;max-width:860px;width:100%;margin:0 auto;align-items:center}
+#text{flex:1;min-width:0}
+#send{background:var(--accent);border-color:var(--accent);color:#fff}
+#mic.on{background:#b3261e;border-color:#b3261e;color:#fff}
+#preview{font-size:13px;color:var(--muted)}#preview:empty{display:none}
+#menu,.short{display:none}#options{display:contents}
+#microw[hidden]{display:none}#microw{font-size:13px}#mics{flex:1;min-width:0;padding:4px 8px}#level{width:120px;height:14px}
+#micnote{font-size:13px}#micnote:empty{display:none}
+#signbox{border-top:0;border-bottom:1px solid var(--line)}#signbox[hidden]{display:none}#email,#password{flex:1;min-width:0}
+@media (max-width:640px){
+  header{padding:8px 12px;gap:8px}
+  header h1{font-size:16px;min-width:0;line-height:1.3}
+  .long{display:none}.short{display:inline}
+  #menu{display:block;flex:none;width:44px;height:40px;padding:0;font-size:20px}
+  #options{display:none;width:100%;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+  #options.open{display:grid}
+  #options label{grid-column:1/-1;grid-row:3}
+  #reset{grid-column:1/-1}
+  select,input{font-size:16px}  /* smaller text makes phones zoom in on focus */
+  #log{padding:10px;gap:10px}
+  .msg{max-width:94%;padding:9px 12px}
+  .msg.wide{width:94%}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card{width:auto}
+  form{padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+  #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #chips button{flex:none;white-space:nowrap;padding:8px 12px}
+  body.chatting #chips{display:none}
+  .label{display:none}
+  #attach,#mic,#send{flex:none;width:44px;height:44px;padding:0;font-size:19px}
+  #text{height:44px;padding:8px 12px}
+  #signbox .fields{flex-direction:column;align-items:stretch}
+  #signbox button{flex:1;padding:8px 6px}
+}
+@media (min-width:641px){#send .icon{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>TinyTech Assistant<small><span class="long">University project. Orders are sample data. Please check prices on tinytechbd.com.</span><span class="short">University demo · sample orders</span></small></h1>
+  <button id="menu" type="button" aria-label="Options" aria-expanded="false" aria-controls="options">⋮</button>
+  <div id="options">
+  <select id="language" aria-label="Reply language">
+    <option value="auto">Auto language</option><option value="bn">বাংলা</option><option value="en">English</option><option value="banglish">Banglish</option>
+  </select>
+  <label><input type="checkbox" id="speak"> Speak replies <small style="display:inline">(online service)</small></label>
+  <button id="signin" type="button">Sign in</button>
+  <button id="reset" type="button">New chat</button>
+  </div>
+</header>
+<form id="signbox" hidden novalidate>
+  <div class="row fields">
+    <input type="email" id="email" maxlength="254" autocomplete="username" placeholder="Email" aria-label="Email">
+    <input type="password" id="password" maxlength="128" autocomplete="current-password" placeholder="Password (8 or more characters)" aria-label="Password">
+  </div>
+  <div class="row">
+    <button type="submit" id="dologin">Sign in</button>
+    <button type="button" id="register">Create account</button>
+    <button type="button" id="signcancel">Cancel</button>
+  </div>
+  <div class="row"><small class="note">University demo: use a password you do not use anywhere else.</small></div>
+  <div class="row"><span id="signnote" class="warn" role="alert"></span></div>
+</form>
+<div id="log" aria-live="polite"></div>
+<form id="form">
+  <div class="row" id="chips"></div>
+  <span id="preview" class="row"></span>
+  <div class="row" id="microw" hidden>
+    <label for="mics">Microphone</label><select id="mics"></select>
+    <meter id="level" min="0" max="1" value="0" aria-label="Sound level"></meter>
+  </div>
+  <span id="micnote" class="row warn" role="alert"></span>
+  <div class="row">
+    <button type="button" id="attach" title="Upload a product photo" aria-label="Upload a product photo"><span class="icon">📷</span><span class="label"> Photo</span></button>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <button type="button" id="mic" title="Click to record, click again to send" aria-label="Record voice"><span class="icon">🎤</span><span class="label"> Talk</span></button>
+    <input type="text" id="text" maxlength="1000" placeholder="Message in বাংলা, English or Banglish" autocomplete="off" aria-label="Message">
+    <button id="send" type="submit" aria-label="Send"><span class="icon">➤</span><span class="label">Send</span></button>
+  </div>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+let session = newId(), photo = null, recorder = null, busy = false, token = '';
+
+function element(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;   // textContent: replies are never run as HTML
+  return e;
+}
+const touch = matchMedia('(pointer: coarse)').matches;
+if (matchMedia('(max-width: 640px)').matches) $('text').placeholder = 'Type a message';
+// A long reply is shown from its first line; anything else scrolls to the end.
+function add(node) {
+  const log = $('log'); log.appendChild(node);
+  const tall = !node.classList.contains('me') && node.offsetHeight > log.clientHeight * 0.85;
+  log.scrollTop = tall ? node.offsetTop - log.offsetTop - 8 : log.scrollHeight;
+  return node;
+}
+function menu(open) { $('options').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); }
+$('menu').onclick = () => menu(!$('options').classList.contains('open'));
+
+function productCard(p) {
+  const a = element('a', 'card');
+  if (/^https:\/\//.test(p.url)) { a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; }
+  if (p.photo) { const img = element('img'); img.src = '/photos/' + p.photo; img.alt = p.name; img.loading = 'lazy'; a.appendChild(img); }
+  const body = element('div', '', p.name), price = element('b', '', '৳' + Math.round(p.price).toLocaleString('en-US'));
+  if (p.regular_price > p.price) price.appendChild(element('s', '', '৳' + Math.round(p.regular_price).toLocaleString('en-US')));
+  body.appendChild(price);
+  body.appendChild(element('span', '', p.in_stock ? 'In stock' : 'Out of stock'));
+  a.appendChild(body);
+  return a;
+}
+
+function showReply(data) {
+  const box = element('div', 'msg');
+  if (data.transcript) box.appendChild(element('div', 'note', 'Heard: ' + data.transcript));
+  box.appendChild(element('div', '', data.text));
+  if (data.products && data.products.length) {
+    box.classList.add('wide');
+    const cards = element('div', 'cards');
+    data.products.forEach(p => cards.appendChild(productCard(p)));
+    box.appendChild(cards);
+  }
+  if (data.handover) box.appendChild(element('div', 'note warn', 'Passed to a human agent.'));
+  if (data.intent) box.appendChild(element('div', 'note', `understood: ${data.intent}` + (data.confidence != null ? ` (${Math.round(data.confidence * 100)}%)` : '') + ` · ${data.language}`));
+  if (data.audio) { const player = new Audio('data:audio/mpeg;base64,' + data.audio); player.controls = true; box.appendChild(player); player.play().catch(() => {}); }
+  add(box);
+}
+
+async function send(text, image, audio) {
+  if (busy || (!text && !image && !audio)) return;
+  busy = true; $('send').disabled = $('mic').disabled = true;
+  document.body.classList.add('chatting'); menu(false);
+  const mine = element('div', 'msg me');
+  if (image) { const img = element('img', 'upload'); img.src = URL.createObjectURL(image); img.alt = 'your photo'; mine.appendChild(img); }
+  mine.appendChild(element('div', '', text || (audio ? '🎤 voice message' : '')));
+  add(mine);
+  const wait = add(element('div', 'msg', '…'));
+  const form = new FormData();
+  form.append('session_id', session); form.append('text', text || ''); form.append('token', token);
+  form.append('language', $('language').value); form.append('speak', $('speak').checked);
+  if (image) form.append('image', image, image.name);
+  if (audio) form.append('audio', audio, 'voice.wav');
+  try {
+    const response = await fetch('/api/chat', {method: 'POST', body: form});
+    const data = await response.json().catch(() => ({}));
+    wait.remove();
+    if (!response.ok) add(element('div', 'msg warn', 'Could not process that: ' + (typeof data.detail === 'string' ? data.detail : response.status)));
+    else showReply(data);
+  } catch (e) {
+    wait.remove(); add(element('div', 'msg warn', 'The server cannot be reached. Is it still running?'));
+  }
+  busy = false; $('send').disabled = $('mic').disabled = false;
+  if (!touch) $('text').focus();   // on a phone this would reopen the keyboard over the reply
+}
+
+function choosePhoto(file) {
+  photo = file;
+  $('preview').textContent = file ? `Photo attached: ${file.name} (press Send)` : '';
+}
+$('attach').onclick = () => $('file').click();
+$('file').onchange = e => choosePhoto(e.target.files[0] || null);
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const text = $('text').value.trim(), image = photo;
+  if (busy || (!text && !image)) return;
+  $('text').value = ''; $('file').value = ''; choosePhoto(null);
+  send(text, image, null);
+};
+
+// Voice: record, then convert to 16 kHz mono WAV in the browser.
+async function toWav(blob) {
+  const context = new AudioContext();
+  const decoded = await context.decodeAudioData(await blob.arrayBuffer());
+  await context.close();
+  const offline = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000);
+  const source = offline.createBufferSource();
+  source.buffer = decoded; source.connect(offline.destination); source.start();
+  const samples = (await offline.startRendering()).getChannelData(0);
+  const view = new DataView(new ArrayBuffer(44 + samples.length * 2));
+  const put = (at, s) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  put(0, 'RIFF'); view.setUint32(4, 36 + samples.length * 2, true); put(8, 'WAVEfmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  put(36, 'data'); view.setUint32(40, samples.length * 2, true);
+  samples.forEach((s, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 32767, true));
+  return new Blob([view], {type: 'audio/wav'});
+}
+// While recording, show which microphone is used and whether any sound arrives.
+async function listMicrophones(current) {
+  const devices = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+  $('mics').textContent = '';
+  devices.forEach((d, i) => { const option = element('option', '', d.label || `Microphone ${i + 1}`); option.value = d.deviceId; $('mics').appendChild(option); });
+  if (devices.some(d => d.deviceId === current)) $('mics').value = current;
+  $('microw').hidden = devices.length === 0;
+}
+function watchLevel(stream) {
+  const context = new AudioContext(), analyser = context.createAnalyser();
+  context.createMediaStreamSource(stream).connect(analyser);
+  context.resume().catch(() => {});
+  const samples = new Float32Array(analyser.fftSize), meter = {peak: 0, heard: false};
+  const timer = setInterval(() => {
+    analyser.getFloatTimeDomainData(samples);
+    const now = samples.reduce((most, x) => Math.max(most, Math.abs(x)), 0);
+    meter.peak = Math.max(meter.peak, now); $('level').value = Math.min(1, now * 3);
+    if (context.state === 'running') meter.heard = true;
+  }, 80);
+  meter.stop = () => { clearInterval(timer); $('level').value = 0; context.close().catch(() => {}); };
+  return meter;
+}
+const noSound = name => `No sound came from "${name}". ` + (touch
+  ? 'Choose another microphone above, and close other apps that may be using it.'
+  : 'Choose another microphone above, check that it is connected and not muted, and look at Windows Settings > System > Sound > Input.');
+// Browsers inside chat apps often block the microphone.
+const inApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//.test(navigator.userAgent);
+const blocked = () => inApp ? 'This app blocked the microphone. Use its menu to open the page in Chrome or Safari, then try again.'
+  : 'The browser blocked the microphone. Allow it from the icon beside the address, then try again.';
+function micButton(recording) {
+  $('mic').classList.toggle('on', recording);
+  $('mic').querySelector('.icon').textContent = recording ? '⏹' : '🎤';
+  $('mic').querySelector('.label').textContent = recording ? ' Stop and send' : ' Talk';
+  $('mic').setAttribute('aria-label', recording ? 'Stop recording and send' : 'Record voice');
+}
+$('mic').onclick = async () => {
+  if (recorder) { recorder.stop(); return; }
+  $('micnote').textContent = '';
+  let stream;
+  try {
+    const wanted = $('mics').value;
+    stream = await navigator.mediaDevices.getUserMedia({audio: wanted ? {deviceId: {exact: wanted}} : true})
+      .catch(e => { if (e.name !== 'OverconstrainedError') throw e; return navigator.mediaDevices.getUserMedia({audio: true}); });
+  } catch (e) {
+    $('micnote').textContent = e.name === 'NotAllowedError' ? blocked()
+      : `The microphone could not be opened (${e.name}). Check that one is connected. You can type instead.`;
+    return;
+  }
+  const track = stream.getAudioTracks()[0], name = track.label || 'your microphone';
+  await listMicrophones(track.getSettings().deviceId).catch(() => {});
+  const chunks = [], meter = watchLevel(stream), started = Date.now();
+  recorder = new MediaRecorder(stream);
+  const limit = setTimeout(() => recorder && recorder.stop(), 58000);
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onstop = async () => {
+    clearTimeout(limit); meter.stop(); stream.getTracks().forEach(t => t.stop());
+    recorder = null; micButton(false); $('preview').textContent = '';
+    const silent = () => { $('micnote').textContent = noSound(name); $('microw').hidden = false; };
+    $('microw').hidden = true;   // shown again only if another microphone should be chosen
+    if (Date.now() - started < 800) { $('micnote').textContent = 'That was too short. Press Talk, speak, then press Stop.'; return; }
+    if (meter.heard && meter.peak < 0.005) { silent(); return; }
+    let wav;
+    try { wav = await toWav(new Blob(chunks, {type: chunks[0] ? chunks[0].type : ''})); }
+    catch (e) { silent(); return; }
+    send('', null, wav);
+  };
+  recorder.start(); micButton(true);
+  $('preview').textContent = 'Recording. Speak now, then press Stop. The bar should move when you speak.';
+};
+
+function welcome() {
+  document.body.classList.remove('chatting');
+  showReply({text: "হ্যালো! Hello! I'm TinyTech's assistant. Ask about a product, price, delivery, warranty or your order. You can type, talk, or upload a product photo."});
+}
+// Sign-in uses a box on the page: some browsers block pop-up prompts.
+function showSignBox(open) {
+  $('signbox').hidden = !open; $('password').value = ''; $('signnote').textContent = '';
+  if (open) $('email').focus();
+}
+$('signin').onclick = async () => {
+  menu(false);
+  if (!token) { showSignBox($('signbox').hidden); return; }
+  const form = new FormData(); form.append('token', token);
+  token = ''; $('signin').textContent = 'Sign in';
+  await fetch('/api/logout', {method: 'POST', body: form}).catch(() => {});
+  session = newId(); $('log').textContent = ''; welcome();   // the next person must not see this chat
+  add(element('div', 'msg', 'You are signed out.'));
+};
+$('signcancel').onclick = () => showSignBox(false);
+async function submitAccount(path) {
+  const email = $('email').value.trim(), password = $('password').value;
+  if (!email || !password) { $('signnote').textContent = 'Enter your email and password.'; return; }
+  const form = new FormData(); form.append('email', email); form.append('password', password);
+  $('dologin').disabled = $('register').disabled = true;
+  const response = await fetch(path, {method: 'POST', body: form}).catch(() => null);
+  $('dologin').disabled = $('register').disabled = false;
+  if (!response) { $('signnote').textContent = 'The server cannot be reached. Is it still running?'; return; }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) { $('signnote').textContent = typeof data.detail === 'string' ? data.detail : 'That did not work.'; return; }
+  token = data.token; $('signin').textContent = 'Sign out'; showSignBox(false); $('email').value = '';
+  const orders = data.orders.length ? ` Your sample orders: ${data.orders.join(', ')}.` : '';
+  add(element('div', 'msg', 'You are signed in.' + orders));
+}
+$('signbox').onsubmit = e => { e.preventDefault(); submitAccount('/api/login'); };
+$('register').onclick = () => submitAccount('/api/register');
+$('reset').onclick = async () => {
+  menu(false);
+  const form = new FormData(); form.append('session_id', session);
+  await fetch('/api/reset', {method: 'POST', body: form}).catch(() => {});
+  session = newId(); $('log').textContent = ''; choosePhoto(null); welcome();
+};
+['EWEADN E7 er dam koto?', 'mouse under 1500', 'ওয়ারেন্টি কত দিনের?', 'dhakar baire delivery charge koto', 'amar order kothay'].forEach(q => {
+  const b = element('button', '', q); b.type = 'button'; b.onclick = () => send(q, null, null); $('chips').appendChild(b);
+});
+welcome();
+</script>
+</body>
+</html>

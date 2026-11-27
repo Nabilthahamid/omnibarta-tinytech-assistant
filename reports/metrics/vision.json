@@ -1,0 +1,32 @@
+{
+  "metrics": {
+    "held_out": {
+      "queries": 160,
+      "recall_at_1": 0.6438,
+      "recall_at_5": 0.8938
+    },
+    "augmented": {
+      "queries": 684,
+      "recall_at_1": 0.8392,
+      "recall_at_5": 0.9722
+    }
+  },
+  "zero_shot": {
+    "held_out": {
+      "queries": 160,
+      "recall_at_1": 0.55,
+      "recall_at_5": 0.8
+    },
+    "augmented": {
+      "queries": 684,
+      "recall_at_1": 0.6784,
+      "recall_at_5": 0.8406
+    }
+  },
+  "behaviour": {
+    "confident_answers": 0.4372,
+    "confident_answers_correct": 0.9837,
+    "unknown_products_wrongly_confident": 0.0474,
+    "unknown_products_rejected_outright": 0.2879
+  }
+}

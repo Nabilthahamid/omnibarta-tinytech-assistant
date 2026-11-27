@@ -1,0 +1,28 @@
+# Pass marks from the plan workbook (Phased_Execution_Roadmap). They are starting targets.
+# metric: a name measured by scripts/evaluate/final_report.py. null: needs people or real data, so it
+# cannot be measured yet and is never counted as a pass.
+- {phase: 1, gate: "No sentence shared between training and other splits", metric: data_leaks, max: 0}
+- {phase: 2, gate: "Fine-tuned model beats both baselines on real customer messages", metric: null}
+- {phase: 2, gate: "Intent macro-F1 >= 0.90 on real customer messages (data/collection)", metric: own_message_f1, min: 0.90}
+- {phase: 2, gate: "Intent macro-F1 >= 0.90 on the developer's shop probe (stand-in)", metric: probe_f1, min: 0.90}
+- {phase: 2, gate: "Detail (slot) F1 >= 0.85 on new template phrasings", metric: slot_f1, min: 0.85}
+- {phase: 2, gate: "No language more than 10 points below the best (shop probe)", metric: probe_language_gap, max: 0.10}
+- {phase: 2, gate: "Urgent-case recall >= 0.90 (developer probe)", metric: urgent_recall, min: 0.90}
+- {phase: 3, gate: "Answer search Recall@5 >= 0.90", metric: faq_recall5, min: 0.90}
+- {phase: 3, gate: "Fine-tuned search beats keyword search and the untrained model", metric: faq_beats, min: 1}
+- {phase: 3, gate: "'No answer' precision >= 0.80", metric: faq_no_answer_precision, min: 0.80}
+- {phase: 4, gate: "Photo Recall@1 >= 0.80 on real customer phone photos (data/collection)", metric: own_photo_recall1, min: 0.80}
+- {phase: 4, gate: "Public Amazon photos of unsold products wrongly accepted <= 5%", metric: public_photo_false_accept, max: 0.05}
+- {phase: 4, gate: "Photo Recall@1 >= 0.80 on altered shop photos (stand-in)", metric: photo_recall1_augmented, min: 0.80}
+- {phase: 4, gate: "Unknown products wrongly accepted <= 5%", metric: photo_false_accept, max: 0.05}
+- {phase: 5, gate: "Bangla speech beats the large-v3 baseline (word errors on FLEURS)", metric: voice_improvement, min: 0.0001}
+- {phase: 5, gate: "Word error rate <= 0.30 on recorded shop queries (data/collection)", metric: own_voice_wer, max: 0.30}
+- {phase: 5, gate: "Voice reply within 6 s for a request of up to 12 s (p95)", metric: voice_p95, max: 6.0}
+- {phase: 6, gate: "Task success >= 85% on scripted conversations", metric: task_success, min: 0.85}
+- {phase: 6, gate: "Reply model adds unsupported facts <= 2% (before the fact check)", metric: reply_unsupported, max: 0.02}
+- {phase: 6, gate: "No other customer's data shown", metric: privacy_breaches, max: 0}
+- {phase: 6, gate: "Handover recall >= 0.90 on scripted conversations", metric: handover_recall, min: 0.90}
+- {phase: 7, gate: "Peak GPU memory <= 11 GB with all models", metric: gpu_gb, max: 11.0}
+- {phase: 7, gate: "Text reply within 4 s (p95)", metric: text_p95, max: 4.0}
+- {phase: 7, gate: "Photo answer within 5 s (p95)", metric: photo_p95, max: 5.0}
+- {phase: 7, gate: "Replies rated correct and natural by people", metric: null}

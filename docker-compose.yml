@@ -8,11 +8,18 @@ name: omnibarta
 services:
   mlflow:
     image: ghcr.io/mlflow/mlflow:v3.18.0
-    command: >
-      mlflow server --host 0.0.0.0 --port 5000 --workers 1
-      --backend-store-uri file:///project/mlruns
-      --artifacts-destination /project/mlruns/artifacts
-      --allowed-hosts localhost:5000,127.0.0.1:5000,mlflow:5000
+    # Git does not keep empty folders, and MLflow cannot open a run without its "artifacts" folder,
+    # so the folders are created first (needed after a fresh clone).
+    command:
+      - sh
+      - -c
+      - >-
+        for run in /project/mlruns/[0-9]*/*/meta.yaml; do
+        [ -f "$$run" ] && mkdir -p "$${run%meta.yaml}artifacts"; done;
+        exec mlflow server --host 0.0.0.0 --port 5000 --workers 1
+        --backend-store-uri file:///project/mlruns
+        --artifacts-destination /project/mlruns/artifacts
+        --allowed-hosts localhost:5000,127.0.0.1:5000,mlflow:5000
     environment:
       MLFLOW_ALLOW_FILE_STORE: "true"   # plain files in mlruns/, so they can be read on GitHub
       GIT_PYTHON_REFRESH: quiet

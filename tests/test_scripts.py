@@ -12,8 +12,8 @@ SCRIPTS = sorted([*REPO.glob("scripts/**/*.py"), REPO / "app" / "run.py"])
 CODE = sorted({*SCRIPTS, *(REPO / "src").rglob("*.py"), *(REPO / "app").rglob("*.py")})
 
 
-@pytest.mark.parametrize("path", [p for p in SCRIPTS if p.stem != "log_mlflow"], ids=lambda p: p.stem)
-def test_script_loads(path):  # log_mlflow runs in its own container, where MLflow is installed
+@pytest.mark.parametrize("path", SCRIPTS, ids=lambda p: p.stem)
+def test_script_loads(path):
     assert callable(load_script(path.stem).main)
 
 

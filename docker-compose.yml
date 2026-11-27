@@ -2,7 +2,6 @@
 #
 #   docker compose up -d mlflow             start the server; runs are kept in ./mlruns
 #   docker compose down                     stop it (the runs stay in ./mlruns)
-#   docker compose run --rm mlflow-import   optional: copy older saved results into it
 
 name: omnibarta
 
@@ -27,17 +26,3 @@ services:
       timeout: 5s
       retries: 30
 
-  mlflow-import:
-    image: ghcr.io/mlflow/mlflow:v3.18.0
-    profiles: ["tools"]         # runs only when asked for
-    command: python /project/scripts/evaluate/log_mlflow.py
-    environment:
-      MLFLOW_TRACKING_URI: http://mlflow:5000
-      GIT_PYTHON_REFRESH: quiet   # the image has no Git; this hides the warnings about it
-    volumes:
-      - ./scripts:/project/scripts:ro
-      - ./reports:/project/reports:ro
-      - ./models:/project/models:ro
-    depends_on:
-      mlflow:
-        condition: service_healthy

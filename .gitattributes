@@ -1,0 +1,2 @@
+# MLflow's records are read byte for byte: never convert their line endings.
+mlruns/** -text

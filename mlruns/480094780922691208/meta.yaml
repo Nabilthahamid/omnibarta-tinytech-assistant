@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/480094780922691208
+creation_time: 1795799958204
+effective_trace_archival_retention: null
+experiment_id: '480094780922691208'
+last_update_time: 1795799958204
+lifecycle_stage: active
+name: faq-search
+trace_location: null
+workspace: default

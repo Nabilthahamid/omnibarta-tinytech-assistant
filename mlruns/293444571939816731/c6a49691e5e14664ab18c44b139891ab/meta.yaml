@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/293444571939816731/c6a49691e5e14664ab18c44b139891ab/artifacts
+end_time: 1795811302900
+entry_point_name: ''
+experiment_id: '293444571939816731'
+lifecycle_stage: active
+run_id: c6a49691e5e14664ab18c44b139891ab
+run_name: earlier evaluation (photo model with 600 steps)
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795811290266
+status: 3
+tags: []
+user_id: thaha

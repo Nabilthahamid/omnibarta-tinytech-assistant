@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/865838750054838143
+creation_time: 1795801763303
+effective_trace_archival_retention: null
+experiment_id: '865838750054838143'
+last_update_time: 1795801763303
+lifecycle_stage: active
+name: photo-search
+trace_location: null
+workspace: default

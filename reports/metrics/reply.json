@@ -35,28 +35,28 @@
       "passes_fact_check": 1.0,
       "adds_unsupported_fact": 0.0,
       "wrong_script": 0.0,
-      "rouge_l": 0.736
+      "rouge_l": 0.7351
     },
     "bn": {
       "n": 80,
       "passes_fact_check": 1.0,
       "adds_unsupported_fact": 0.0,
       "wrong_script": 0.0,
-      "rouge_l": 0.7223
+      "rouge_l": 0.7212
     },
     "en": {
       "n": 80,
       "passes_fact_check": 1.0,
       "adds_unsupported_fact": 0.0,
       "wrong_script": 0.0,
-      "rouge_l": 0.7279
+      "rouge_l": 0.7315
     },
     "banglish": {
       "n": 80,
       "passes_fact_check": 1.0,
       "adds_unsupported_fact": 0.0,
       "wrong_script": 0.0,
-      "rouge_l": 0.7578
+      "rouge_l": 0.7526
     }
   }
 }

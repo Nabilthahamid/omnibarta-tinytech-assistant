@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/949373685239040417/9f6416d78d3843ca877c7786412b698e/artifacts
+end_time: 1795811057078
+entry_point_name: ''
+experiment_id: '949373685239040417'
+lifecycle_stage: active
+run_id: 9f6416d78d3843ca877c7786412b698e
+run_name: 'FINAL: whisper-small, 2500 steps lr 1e-5'
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795811045865
+status: 3
+tags: []
+user_id: thaha

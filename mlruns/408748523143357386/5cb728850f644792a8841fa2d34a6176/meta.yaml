@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/408748523143357386/5cb728850f644792a8841fa2d34a6176/artifacts
+end_time: 1795804707839
+entry_point_name: ''
+experiment_id: '408748523143357386'
+lifecycle_stage: active
+run_id: 5cb728850f644792a8841fa2d34a6176
+run_name: XLM-RoBERTa seed 7
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795804485374
+status: 3
+tags: []
+user_id: thaha

@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/293444571939816731/0c6d358842b04f9e9624b85f83930775/artifacts
+end_time: 1795812042735
+entry_point_name: ''
+experiment_id: '293444571939816731'
+lifecycle_stage: active
+run_id: 0c6d358842b04f9e9624b85f83930775
+run_name: FINAL evaluation of the chatbot
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795812030301
+status: 3
+tags: []
+user_id: thaha

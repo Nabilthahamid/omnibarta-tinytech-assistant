@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/996924333880422927
+creation_time: 1795799905127
+effective_trace_archival_retention: null
+experiment_id: '996924333880422927'
+last_update_time: 1795799905127
+lifecycle_stage: active
+name: urgent-detector
+trace_location: null
+workspace: default

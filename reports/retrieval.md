@@ -1,6 +1,6 @@
 # Shop answer search
 
-10 answers; questions: train 142, validation 46, test 46. Threshold chosen on validation: 0.355.
+10 answers; questions: train 142, validation 46, test 46. Threshold chosen on validation: 0.371.
 
 | model | language | known | Recall@1 | MRR | no-answer precision | no-answer recall | right and answered |
 |---|---|---|---|---|---|---|---|
@@ -12,10 +12,10 @@
 | multilingual-e5-small, untrained | bn | 10 | 0.400 | 0.642 | 0.6 | 0.75 | 0.3 |
 | multilingual-e5-small, untrained | en | 14 | 0.643 | 0.760 | 0.4545 | 1.0 | 0.4286 |
 | multilingual-e5-small, untrained | banglish | 10 | 0.400 | 0.631 | 0.6 | 1.0 | 0.4 |
-| multilingual-e5-small, fine-tuned | all | 34 | 0.735 | 0.841 | 0.7059 | 1.0 | 0.7059 |
-| multilingual-e5-small, fine-tuned | bn | 10 | 0.800 | 0.900 | 1.0 | 1.0 | 0.8 |
-| multilingual-e5-small, fine-tuned | en | 14 | 0.786 | 0.875 | 0.7143 | 1.0 | 0.7143 |
-| multilingual-e5-small, fine-tuned | banglish | 10 | 0.600 | 0.733 | 0.5 | 1.0 | 0.6 |
+| multilingual-e5-small, fine-tuned | all | 34 | 0.765 | 0.865 | 0.7059 | 1.0 | 0.7059 |
+| multilingual-e5-small, fine-tuned | bn | 10 | 0.900 | 0.950 | 1.0 | 1.0 | 0.9 |
+| multilingual-e5-small, fine-tuned | en | 14 | 0.786 | 0.875 | 0.625 | 1.0 | 0.6429 |
+| multilingual-e5-small, fine-tuned | banglish | 10 | 0.600 | 0.767 | 0.6 | 1.0 | 0.6 |
 
 ## How to read this
 

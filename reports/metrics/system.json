@@ -27,14 +27,14 @@
   "latency_p95": {
     "text": 0.02,
     "photo": 0.04,
-    "voice": 4.02
+    "voice": 3.89
   },
   "latency_p50": {
     "text": 0.02,
     "photo": 0.03,
-    "voice": 1.42
+    "voice": 1.37
   },
-  "gpu_gb": 4.77,
+  "gpu_gb": 4.45,
   "failures": [
     "urgent [bn] 'টাকা দিয়েও কিছু পাইনি' -> payment: 'পেমেন্ট সংক্রান্ত প্রশ্নে যোগাযোগ করুন: hotline: 01581-803013, email: tinytechbd25@gmail.com, whatsa'",
     "urgent [banglish] 'taka diyeo kichu pai nai' -> payment: 'Payment er bepare jogajog korun: hotline: 01581-803013, email: tinytechbd25@gmail.com, whatsapp: htt'",

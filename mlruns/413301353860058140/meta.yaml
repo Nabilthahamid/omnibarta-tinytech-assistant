@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/413301353860058140
+creation_time: 1795800529861
+effective_trace_archival_retention: null
+experiment_id: '413301353860058140'
+last_update_time: 1795800529861
+lifecycle_stage: active
+name: text-model
+trace_location: null
+workspace: default

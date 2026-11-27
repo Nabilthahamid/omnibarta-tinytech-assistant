@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/408748523143357386/46d5d8bd8fc64abfa320b404bb12803d/artifacts
+end_time: 1795804131237
+entry_point_name: ''
+experiment_id: '408748523143357386'
+lifecycle_stage: active
+run_id: 46d5d8bd8fc64abfa320b404bb12803d
+run_name: BiLSTM
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795804051211
+status: 3
+tags: []
+user_id: thaha

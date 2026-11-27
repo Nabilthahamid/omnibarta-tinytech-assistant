@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/408748523143357386/7965d21fe09b4aaaa57bc33e10046b16/artifacts
+end_time: 1795804337876
+entry_point_name: ''
+experiment_id: '408748523143357386'
+lifecycle_stage: active
+run_id: 7965d21fe09b4aaaa57bc33e10046b16
+run_name: MuRIL
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795804135973
+status: 3
+tags: []
+user_id: thaha

@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/293444571939816731
+creation_time: 1795811289803
+effective_trace_archival_retention: null
+experiment_id: '293444571939816731'
+last_update_time: 1795811289803
+lifecycle_stage: active
+name: final-evaluation
+trace_location: null
+workspace: default

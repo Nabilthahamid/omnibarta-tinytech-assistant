@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/949373685239040417
+creation_time: 1795811045520
+effective_trace_archival_retention: null
+experiment_id: '949373685239040417'
+last_update_time: 1795811045520
+lifecycle_stage: active
+name: speech-model
+trace_location: null
+workspace: default

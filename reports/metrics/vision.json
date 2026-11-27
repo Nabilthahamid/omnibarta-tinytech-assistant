@@ -2,13 +2,13 @@
   "metrics": {
     "held_out": {
       "queries": 160,
-      "recall_at_1": 0.6438,
-      "recall_at_5": 0.8938
+      "recall_at_1": 0.6687,
+      "recall_at_5": 0.8875
     },
     "augmented": {
       "queries": 684,
-      "recall_at_1": 0.8392,
-      "recall_at_5": 0.9722
+      "recall_at_1": 0.8509,
+      "recall_at_5": 0.9781
     }
   },
   "zero_shot": {
@@ -24,9 +24,9 @@
     }
   },
   "behaviour": {
-    "confident_answers": 0.4372,
-    "confident_answers_correct": 0.9837,
+    "confident_answers": 0.4408,
+    "confident_answers_correct": 0.9839,
     "unknown_products_wrongly_confident": 0.0474,
-    "unknown_products_rejected_outright": 0.2879
+    "unknown_products_rejected_outright": 0.3223
   }
 }

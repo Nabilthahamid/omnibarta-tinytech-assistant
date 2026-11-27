@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/408748523143357386
+creation_time: 1795804050901
+effective_trace_archival_retention: null
+experiment_id: '408748523143357386'
+last_update_time: 1795804050901
+lifecycle_stage: active
+name: text-model-comparison
+trace_location: null
+workspace: default

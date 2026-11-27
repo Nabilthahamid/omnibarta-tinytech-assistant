@@ -7,20 +7,20 @@
     },
     "whisper-small, fine-tuned": {
       "n": 200,
-      "wer": 0.7781725888324873,
-      "cer": 0.487672642368119
+      "wer": 0.7786802030456853,
+      "cer": 0.4942419565475484
     },
     "fine-tuned, as used by the assistant (faster-whisper)": {
       "n": 200,
-      "wer": 0.7710659898477157,
-      "cer": 0.43096283984328626,
-      "seconds_per_clip": 1.78
+      "wer": 0.782741116751269,
+      "cer": 0.43215006529739997,
+      "seconds_per_clip": 1.65
     },
     "large-v3, as used before (faster-whisper)": {
       "n": 200,
       "wer": 0.7685279187817259,
       "cer": 0.36732755550279,
-      "seconds_per_clip": 3.92
+      "seconds_per_clip": 3.73
     }
   },
   "use_fine_tuned": false

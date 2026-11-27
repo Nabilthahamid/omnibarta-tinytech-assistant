@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/413301353860058140/9077e8187f9e4a40bb97141cfb0a15da/artifacts
+end_time: 1795801530073
+entry_point_name: ''
+experiment_id: '413301353860058140'
+lifecycle_stage: active
+run_id: 9077e8187f9e4a40bb97141cfb0a15da
+run_name: 'FINAL (used by the chatbot): 8 epochs lr 3e-5'
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795801207974
+status: 3
+tags: []
+user_id: thaha

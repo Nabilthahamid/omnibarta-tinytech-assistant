@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/480094780922691208/90c2c79117224c78a31935e9bfcc768d/artifacts
+end_time: 1795799973458
+entry_point_name: ''
+experiment_id: '480094780922691208'
+lifecycle_stage: active
+run_id: 90c2c79117224c78a31935e9bfcc768d
+run_name: baseline 12 epochs lr 2e-5
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795799958595
+status: 3
+tags: []
+user_id: thaha

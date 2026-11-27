@@ -16,16 +16,16 @@ Gates: **17 pass, 3 fail, 5 not measured** (not measured is never counted as a p
 | 3 | 'No answer' precision >= 0.80 | FAIL | 0.7059 |
 | 4 | Photo Recall@1 >= 0.80 on real customer phone photos (data/collection) | not measured | - |
 | 4 | Public Amazon photos of unsold products wrongly accepted <= 5% | pass | 0 |
-| 4 | Photo Recall@1 >= 0.80 on altered shop photos (stand-in) | pass | 0.8392 |
+| 4 | Photo Recall@1 >= 0.80 on altered shop photos (stand-in) | pass | 0.8509 |
 | 4 | Unknown products wrongly accepted <= 5% | pass | 0.0474 |
-| 5 | Bangla speech beats the large-v3 baseline (word errors on FLEURS) | FAIL | -0.0025 |
+| 5 | Bangla speech beats the large-v3 baseline (word errors on FLEURS) | FAIL | -0.0142 |
 | 5 | Word error rate <= 0.30 on recorded shop queries (data/collection) | not measured | - |
-| 5 | Voice reply within 6 s for a request of up to 12 s (p95) | pass | 4.02 |
+| 5 | Voice reply within 6 s for a request of up to 12 s (p95) | pass | 3.89 |
 | 6 | Task success >= 85% on scripted conversations | pass | 0.9722 |
 | 6 | Reply model adds unsupported facts <= 2% (before the fact check) | pass | 0 |
 | 6 | No other customer's data shown | pass | 0 |
 | 6 | Handover recall >= 0.90 on scripted conversations | pass | 0.9167 |
-| 7 | Peak GPU memory <= 11 GB with all models | pass | 4.77 |
+| 7 | Peak GPU memory <= 11 GB with all models | pass | 4.45 |
 | 7 | Text reply within 4 s (p95) | pass | 0.02 |
 | 7 | Photo answer within 5 s (p95) | pass | 0.04 |
 | 7 | Replies rated correct and natural by people | not measured | - |
@@ -38,8 +38,8 @@ Gates: **17 pass, 3 fail, 5 not measured** (not measured is never counted as a p
 - By task: cancel 100%, complaint 100%, delivery 100%, human 100%, keep 100%, other_order 100%, own_order 100%, price 92%, return_policy 100%, stock 100%, urgent 75%, warranty 100%
 - Handover recall 91.7%, precision 100.0%
 - Other customers' data shown: 0 times
-- Seconds per reply, p50 / p95: text 0.02 / 0.02, photo 0.03 / 0.04, voice 1.42 / 4.02
-- GPU memory in use (whole card): 4.77 GB
+- Seconds per reply, p50 / p95: text 0.02 / 0.02, photo 0.03 / 0.04, voice 1.37 / 3.89
+- GPU memory in use (whole card): 4.45 GB
 
 ### Failed conversations
 

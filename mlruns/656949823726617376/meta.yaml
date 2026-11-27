@@ -1,0 +1,9 @@
+artifact_location: mlflow-artifacts:/656949823726617376
+creation_time: 1795804016940
+effective_trace_archival_retention: null
+experiment_id: '656949823726617376'
+last_update_time: 1795804016940
+lifecycle_stage: active
+name: reply-model
+trace_location: null
+workspace: default

@@ -163,8 +163,14 @@ Tests: `.\.venv\Scripts\python.exe -m pytest tests -q`
 
 ## MLflow experiment tracking
 
+To only **look at the training runs**, no Python, GPU, data or training is needed: clone the
+repository, start Docker Desktop and run the first command below.
+
 ```powershell
-docker compose up -d mlflow     # http://127.0.0.1:5000
+git clone -c core.longpaths=true <your-repository-url> omnibarta-project
+cd omnibarta-project
+
+docker compose up -d mlflow     # then open http://127.0.0.1:5000
 docker compose down             # stop; the runs stay in mlruns/
 ```
 

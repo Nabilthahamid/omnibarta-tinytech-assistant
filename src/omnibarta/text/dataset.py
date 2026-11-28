@@ -8,10 +8,10 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
+from omnibarta.catalog import Catalog
 from omnibarta.config import REPO_ROOT, Config, hub_cache_dir
 from omnibarta.language import clean_text
 from omnibarta.text import examples as data
-from omnibarta.catalog import Catalog
 
 MAX_CHARS = 300
 MASSIVE_ROWS = {"train": 600, "validation": 100, "test": 150}
@@ -89,7 +89,7 @@ def prepare(train: list, val: list, tests: dict[str, list]) -> tuple[list, list,
     return train, val, tests, rejected
 
 
-def load(config: Config, per_template: int = 14) -> Dataset:
+def load(config: Config, per_template: int = data.PER_TEMPLATE) -> Dataset:
     cache = hub_cache_dir(config)
     intents = data.load_intents()
     products = [p.name for p in Catalog(config.paths.data_root / "catalog" / "catalog.db").all()]

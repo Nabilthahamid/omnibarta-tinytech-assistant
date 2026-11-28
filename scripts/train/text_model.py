@@ -26,7 +26,9 @@ import torch  # noqa: E402
 from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
-from omnibarta.text import dataset, train as trainer  # noqa: E402
+from omnibarta.text import dataset  # noqa: E402
+from omnibarta.text import train as trainer  # noqa: E402
+from omnibarta.text.examples import PER_TEMPLATE  # noqa: E402
 
 logger = logging.getLogger("train_nlu")
 ENCODER = "xlm-roberta-base"
@@ -45,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--batch", type=int, default=32)
-    parser.add_argument("--per-template", type=int, default=14)
+    parser.add_argument("--per-template", type=int, default=PER_TEMPLATE)
     parser.add_argument("--lr", type=float, default=3e-5, help="learning rate")
     tracking.add_arguments(parser)
     args = parser.parse_args(argv)

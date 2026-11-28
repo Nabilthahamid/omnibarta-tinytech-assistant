@@ -19,6 +19,7 @@ from omnibarta.language import clean_text
 
 INTENTS_FILE = REPO_ROOT / "configs" / "intents.yaml"
 SLOT_TYPES = ("product", "category", "order", "price")
+PER_TEMPLATE = 14  # sentences made from each template with a placeholder, for training
 _GENERIC = set(
     """gaming wireless wired mechanical keyboard mouse gamepad controller headphone headset keycap keycaps switch
     switches mousepad pad tri-mode dual-mode tri dual mode rgb pro-grade pbt bluetooth speaker earbuds with set the
@@ -80,9 +81,14 @@ def _noise(text: str, spans: list, rng: random.Random, language: str) -> tuple[s
     return text, spans
 
 
-def template_examples(product_names: list[str], per_template: int = 10, seed: int = 42,
-                      intents: dict | None = None) -> dict[str, list[Example]]:  # fmt: skip
-    """``{"train": [...], "val": [...], "test": [...]}`` split by template."""
+def template_examples(product_names: list[str], per_template: int = 10, seed: int = 42, intents: dict | None = None,
+                      held_out: dict | None = None) -> dict[str, list[Example]]:  # fmt: skip
+    """``{"train": [...], "val": [...], "test": [...]}`` split by template.
+
+    Which templates land in which part depends on ``per_template``, ``seed`` and the number of
+    products. To get the parts a model was trained with, pass the values used in training.
+    ``held_out`` receives the test templates of each ``(intent, language)``.
+    """
     config = intents or load_intents()
     rng = random.Random(seed)
     splits: dict[str, list[Example]] = {"train": [], "val": [], "test": []}
@@ -93,6 +99,8 @@ def template_examples(product_names: list[str], per_template: int = 10, seed: in
             rng.shuffle(order)
             held = max(1, len(order) // 8)
             groups = {"test": order[:held], "val": order[held : 2 * held], "train": order[2 * held :]}
+            if held_out is not None:
+                held_out[intent, language] = groups["test"]
             for split, chosen in groups.items():
                 for template in chosen:
                     for _ in range(per_template if "{" in template else max(1, per_template // 4)):

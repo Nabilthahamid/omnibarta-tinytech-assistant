@@ -4,7 +4,9 @@
     python scripts/evaluate/final_report.py [--reply-model]
 
 Reads reports/metrics/*.json from the earlier steps, writes reports/final.md and records the results
-in MLflow.
+in MLflow. The messages use sentences and templates that were held out from training, which is true
+only for models trained on the current catalog: after adding products, train the text model again
+before relying on these scores.
 """
 
 from __future__ import annotations
@@ -12,7 +14,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import io
-import json
 import random
 import subprocess
 import sys
@@ -27,33 +28,47 @@ import yaml  # noqa: E402
 from PIL import Image  # noqa: E402
 
 from omnibarta import tracking  # noqa: E402
-from omnibarta.config import apply_environment, load_config  # noqa: E402
-from omnibarta.text import examples as support_data  # noqa: E402
-from omnibarta.chat.tools import Shop  # noqa: E402
-from omnibarta.metrics import load_metrics, save_metrics  # noqa: E402
 from omnibarta.chat import responder as r  # noqa: E402
-from omnibarta.text.escalation import _URGENT  # noqa: E402
 from omnibarta.chat.engine import Engine  # noqa: E402
+from omnibarta.chat.tools import Shop  # noqa: E402
+from omnibarta.config import apply_environment, load_config  # noqa: E402
+from omnibarta.metrics import load_metrics, save_metrics  # noqa: E402
+from omnibarta.text import dataset, escalation  # noqa: E402
+from omnibarta.text import examples as support_data  # noqa: E402
 from omnibarta.vision.finetune import phone_like  # noqa: E402
 
 LANGUAGES = ("en", "bn", "banglish")
+# Used where no held-out phrasing fits. None of these is a training template (a test checks it).
+FRESH = {
+    "price": {"en": "how much would {product} cost me", "bn": "{product} কিনতে কত টাকা লাগবে?",
+              "banglish": "{product} kinte koto taka porbe"},
+    "stock": {"en": "can I still get {product} from you", "bn": "{product} আপনাদের কাছে এখনো পাওয়া যাচ্ছে?",
+              "banglish": "{product} apnader kache ekhono paoa jacche?"},
+    "complaint": {"en": "my card was billed two times for one order", "bn": "একটা অর্ডারের জন্য দুইবার বিল কাটা হয়েছে",
+                  "banglish": "ekta order er jonno duibar bill kata hoyeche"},
+}
 
 
-def scripted(products, policies, count: int, seed: int) -> list[dict]:
-    """Conversations with a known correct outcome, worded with phrasings kept out of training."""
+def scripted(products, policies, count: int, seed: int, training_seed: int = 42,
+             trained: frozenset[str] = frozenset()) -> list[dict]:  # fmt: skip
+    """Conversations with a known correct outcome, worded with phrasings kept out of training.
+
+    ``trained`` holds the training sentences (as ``dataset.key``); other sources of the training data
+    may contain the same words as a held-out template, and those are left out too.
+    """
     rng = random.Random(seed)
     pools: dict[tuple, list[str]] = {}
-    asked = support_data.template_examples([p.name for p in products], 4, seed)
+    held_out: dict = {}  # test-split templates, to fill with chosen products
+    # the same settings as in training, so the test split holds exactly what training never saw
+    asked = support_data.template_examples([p.name for p in products], support_data.PER_TEMPLATE, training_seed,
+                                           held_out=held_out)  # fmt: skip
     for example in asked["test"]:
-        pools.setdefault((example.intent, example.language), []).append(example.text)
-    templates = support_data.load_intents()["intents"]
-    say = lambda intent, lang: rng.choice(pools[intent, lang])
-    held_out = {}  # raw test-split templates, to fill with chosen products and orders
-    for intent, by_language in templates.items():
-        for lang, items in by_language.items():
-            order = list(items)
-            random.Random(seed).shuffle(order)
-            held_out[intent, lang] = order
+        if dataset.key(example.text) not in trained:
+            pools.setdefault((example.intent, example.language), []).append(example.text)
+    say = lambda intent, lang: rng.choice(pools.get((intent, lang)) or [FRESH[intent][lang]])
+    urgent: dict[str, list[str]] = {}  # the urgent sentences the detector never trained on
+    for text, _, lang in escalation.examples([], training_seed)["test"]:
+        urgent.setdefault(lang, []).append(text)
     charge = policies["delivery_charge_bdt"]
     kinds = ["price", "stock", "return_policy", "warranty", "delivery", "own_order", "other_order", "cancel",
              "keep", "human", "complaint", "urgent"]  # fmt: skip
@@ -64,7 +79,7 @@ def scripted(products, policies, count: int, seed: int) -> list[dict]:
         number = lambda value: r.number(value, lang)
         if kind in ("price", "stock"):
             product = rng.choice(products)
-            options = [t for t in held_out[kind, lang] if "{product}" in t] or ["{product} " + kind]
+            options = [t for t in held_out[kind, lang] if "{product}" in t] or [FRESH[kind][lang]]
             text = rng.choice(options).replace("{product}", support_data.short_name(product.name))
             case.update(product=product.product_id, turns=[(text, "demo", [])])
         elif kind in ("return_policy", "warranty"):
@@ -73,7 +88,7 @@ def scripted(products, policies, count: int, seed: int) -> list[dict]:
         elif kind == "delivery":
             area = rng.choice(["inside", "outside"])
             text = {"en": f"delivery charge {area} dhaka", "bn": "ঢাকার " + ("ভিতরে" if area == "inside" else "বাইরে") + " ডেলিভারি চার্জ কত?",
-                    "banglish": f"dhakar {'vitore' if area == 'inside' else 'baire'} delivery charge koto"}[lang]  # fmt: skip
+                    "banglish": f"dhakar {'vitore' if area == 'inside' else 'baire'} parcel pathate koto taka"}[lang]  # fmt: skip
             case["turns"] = [(text, "guest", [r.money(charge[f"{area}_dhaka"], lang)])]
         elif kind == "own_order":
             text = {"en": "where is my order TT-1002", "bn": "আমার অর্ডার TT-1002 কোথায়?", "banglish": "amar order TT-1002 kothay"}[lang]
@@ -86,7 +101,7 @@ def scripted(products, policies, count: int, seed: int) -> list[dict]:
             answer = {"en": ("yes", "no"), "bn": ("হ্যাঁ", "না"), "banglish": ("ha", "na")}[lang][kind == "keep"]
             case["turns"] = [(text, "demo", ["TT-1001"]), (answer, "demo", [])]
         elif kind == "urgent":
-            case["turns"] = [(rng.choice(_URGENT[lang]), "guest", [])]
+            case["turns"] = [(rng.choice(urgent[lang]), "guest", [])]
         else:
             case["turns"] = [(say("contact_human" if kind == "human" else "complaint", lang), "guest", [])]
         cases.append(case)
@@ -101,7 +116,8 @@ def gpu_used_gb() -> float:
 
 async def run(engine: Engine, config, count: int, reply_model: bool) -> dict:
     catalog = config.paths.data_root / "catalog"
-    cases = scripted(engine.shop.products, engine.shop.policies, count, config.seed + 5)
+    trained = frozenset(dataset.key(e.text) for e in dataset.load(config).train)
+    cases = scripted(engine.shop.products, engine.shop.policies, count, config.seed + 5, config.seed, trained)
     times = {"text": [], "photo": [], "voice": []}
     peak = gpu_used_gb()
     outcomes, breaches, failures = [], 0, []
@@ -253,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
               "- By task: " + ", ".join(f"{k} {v:.0%}" for k, v in system["by_kind"].items()),
               f"- Handover recall {system['handover_recall']:.1%}, precision {system['handover_precision']:.1%}",
               f"- Other customers' data shown: {system['privacy_breaches']} times",
-              f"- Seconds per reply, p50 / p95: " + ", ".join(
+              "- Seconds per reply, p50 / p95: " + ", ".join(
                   f"{k} {system['latency_p50'][k]} / {v}" for k, v in system["latency_p95"].items()),
               f"- GPU memory in use (whole card): {system['gpu_gb']} GB",
               "", "### Failed conversations", ""]  # fmt: skip

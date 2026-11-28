@@ -1,6 +1,7 @@
 """The conversation, tools, matching, web server and model code, without trained models."""
 
 import io
+import threading
 
 import numpy as np
 import pytest
@@ -8,17 +9,18 @@ import torch
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from omnibarta.text import examples as support_data
+from app.server import create_app
 from omnibarta.catalog import Catalog, Photo, Product, Variation
 from omnibarta.chat import matcher
+from omnibarta.chat.engine import Engine
 from omnibarta.chat.manager import DialogueManager, Session
 from omnibarta.chat.tools import Shop
-from omnibarta.text.model import Understanding
-from omnibarta.text.model import IGNORE, TAGS, JointNLU, align_tags, decode_spans
-from app.server import create_app
-from omnibarta.chat.engine import Engine
+from omnibarta.text import escalation
+from omnibarta.text import examples as support_data
+from omnibarta.text.model import IGNORE, TAGS, JointNLU, Understanding, align_tags, decode_spans
 from omnibarta.vision.finetune import Photos, calibrate, choose_held_out, evaluate, supcon_loss, train_head
 from omnibarta.vision.search import ImageIndex, ImageResult, Thresholds
+from tests.conftest import load_script
 
 POLICIES = """return_period_days: 2
 warranty_period_years: 1
@@ -273,3 +275,40 @@ def test_web_server(config, shop, tmp_path):
     for path in ("/photos/catalog.db", "/photos/../catalog.db", "/photos/photos/1/%2e%2e/%2e%2e/policies.yaml"):
         assert client.get(path).status_code == 404
     assert client.post("/api/reset", data=session).json() == {"ok": True}
+
+
+def test_orders_survive_sign_ups_and_tickets_at_the_same_moment(shop):
+    errors = []
+
+    def work(number):
+        try:
+            for turn in range(15):
+                shop.add_sample_orders(f"user-{number}-{turn}")
+                shop.ticket(f"user-{number}", "test", "x")
+        except Exception as error:
+            errors.append(error)
+
+    threads = [threading.Thread(target=work, args=(n,)) for n in range(8)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert errors == []
+    assert all(len(shop.order_ids(f"user-{n}-{t}")) == 2 for n in range(8) for t in range(15))
+
+
+def test_scripted_conversations_use_nothing_the_models_trained_on():
+    names = [p.name for p in PRODUCTS]
+    policies = {"return_period_days": 2, "warranty_period_years": 1,
+                "delivery_charge_bdt": {"inside_dhaka": 70, "outside_dhaka": 130}}
+    report = load_script("final_report")
+    cases = report.scripted(PRODUCTS, policies, 144, 47, 42)
+    templates = support_data.load_intents()["intents"]
+    for kind, by_language in report.FRESH.items():
+        for language, sentence in by_language.items():
+            assert sentence not in templates[kind][language]
+    trained = support_data.template_examples(names, support_data.PER_TEMPLATE, 42)["train"]
+    seen = {e.text for e in trained} | {t for t, urgent, _ in escalation.examples([], 42)["train"] if urgent}
+    asked = [c["turns"][0][0] for c in cases if c["kind"] in ("return_policy", "warranty", "human", "complaint", "urgent")]
+    assert len(asked) == 60
+    assert not [t for t in asked if t in seen]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -38,6 +39,8 @@ class Shop:
         if str(orders_path) != ":memory:":
             Path(orders_path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(orders_path, check_same_thread=False)
+        # The web server calls this from several threads, which must not share a transaction.
+        self._lock = threading.RLock()
         with self.db:
             self.db.execute("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, customer TEXT, item TEXT, status TEXT, total REAL)")
             self.db.execute("CREATE TABLE IF NOT EXISTS tickets (id INTEGER PRIMARY KEY, customer TEXT, reason TEXT, summary TEXT)")
@@ -54,16 +57,18 @@ class Shop:
 
     def order(self, customer: str, order_id: str) -> Order | None:
         """Only the customer's own orders are ever returned."""
-        row = self.db.execute("SELECT * FROM orders WHERE id = ? AND customer = ?", (order_id, customer)).fetchone()
+        with self._lock:
+            row = self.db.execute("SELECT * FROM orders WHERE id = ? AND customer = ?", (order_id, customer)).fetchone()
         return Order(*row) if row else None
 
     def order_ids(self, customer: str) -> list[str]:
-        rows = self.db.execute("SELECT id FROM orders WHERE customer = ? ORDER BY id", (customer,)).fetchall()
+        with self._lock:
+            rows = self.db.execute("SELECT id FROM orders WHERE customer = ? ORDER BY id", (customer,)).fetchall()
         return [row[0] for row in rows]
 
     def add_sample_orders(self, customer: str) -> list[str]:
         """Give a new account two SAMPLE orders of its own, so order questions can be tried."""
-        with self.db:
+        with self._lock, self.db:
             self.db.execute("BEGIN IMMEDIATE")  # two sign-ups must not pick the same number
             highest = self.db.execute(
                 "SELECT MAX(CAST(SUBSTR(id, 4) AS INTEGER)) FROM orders WHERE CAST(SUBSTR(id, 4) AS INTEGER) >= 3000"
@@ -76,7 +81,7 @@ class Shop:
 
     def cancel(self, customer: str, order_id: str) -> bool:
         """Cancel an order that has not shipped. Returns whether anything changed."""
-        with self.db:
+        with self._lock, self.db:
             changed = self.db.execute(
                 "UPDATE orders SET status = 'cancelled' WHERE id = ? AND customer = ? AND status = 'processing'",
                 (order_id, customer),
@@ -84,7 +89,7 @@ class Shop:
         return changed == 1
 
     def ticket(self, customer: str, reason: str, summary: str) -> str:
-        with self.db:
+        with self._lock, self.db:
             number = self.db.execute("INSERT INTO tickets (customer, reason, summary) VALUES (?, ?, ?)",
                                      (customer, reason, summary[:2000])).lastrowid  # fmt: skip
         return f"HELP-{number:04d}"

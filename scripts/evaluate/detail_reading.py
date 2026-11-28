@@ -15,11 +15,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
-from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
-from omnibarta.text import examples as support_data  # noqa: E402
 from omnibarta.catalog import Catalog  # noqa: E402
 from omnibarta.chat import details, matcher  # noqa: E402
+from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
+from omnibarta.text import examples as support_data  # noqa: E402
 from omnibarta.text.model import NLU  # noqa: E402
 
 METHODS = {"rules only": (False, True), "model + rules backup": (True, True), "model only": (True, False)}
@@ -45,7 +45,9 @@ def templates(products, categories, intents: dict, seed: int) -> list[dict]:
         by_short.setdefault(support_data.short_name(p.name).lower(), set()).add(p.product_id)
         by_short.setdefault(p.name.lower(), set()).add(p.product_id)
     rows = []
-    for e in support_data.template_examples([p.name for p in products], 6, seed, intents)["test"]:
+    # the same settings as in training, so these phrasings were never trained on
+    made = support_data.template_examples([p.name for p in products], support_data.PER_TEMPLATE, seed, intents)
+    for e in made["test"]:
         if not e.spans:
             continue
         row = {"text": e.text, **{f: None for f in FIELDS}}

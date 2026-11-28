@@ -14,8 +14,7 @@ import torch
 from PIL import Image
 from torchvision import transforms as T
 
-from omnibarta.vision.search import ProjectionHead
-from omnibarta.vision.search import ImageIndex, Thresholds
+from omnibarta.vision.search import ImageIndex, ProjectionHead, Thresholds
 
 
 def phone_like(image: Image.Image, rng: random.Random) -> np.ndarray:

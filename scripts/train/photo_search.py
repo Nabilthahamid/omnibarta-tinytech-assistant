@@ -24,13 +24,12 @@ import torch  # noqa: E402
 from PIL import Image  # noqa: E402
 
 from omnibarta import tracking  # noqa: E402
-from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.catalog import Catalog  # noqa: E402
+from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.media import load_image  # noqa: E402
-from omnibarta.vision import finetune  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
-from omnibarta.vision.search import ImageEncoder  # noqa: E402
-from omnibarta.vision.search import ImageIndex, ImageSearch  # noqa: E402
+from omnibarta.vision import finetune  # noqa: E402
+from omnibarta.vision.search import ImageEncoder, ImageIndex, ImageSearch  # noqa: E402
 
 logger = logging.getLogger("image_search")
 

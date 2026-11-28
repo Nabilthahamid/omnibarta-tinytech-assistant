@@ -2,11 +2,11 @@
 
 import pytest
 
-from omnibarta.text import examples as support_data
 from omnibarta.catalog import Product
 from omnibarta.chat import advisor, details, matcher
 from omnibarta.chat.manager import DialogueManager, Session
 from omnibarta.chat.tools import Shop
+from omnibarta.text import examples as support_data
 from omnibarta.text.model import Understanding
 
 CATEGORIES = support_data.load_intents()["categories"]

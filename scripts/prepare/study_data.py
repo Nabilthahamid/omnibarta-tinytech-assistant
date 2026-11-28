@@ -28,9 +28,9 @@ from PIL import Image  # noqa: E402
 from rapidfuzz import fuzz, process  # noqa: E402
 from scipy.fft import dctn  # noqa: E402
 
+from omnibarta.catalog import Catalog  # noqa: E402
 from omnibarta.config import apply_environment, load_config  # noqa: E402
 from omnibarta.language import bengali_ratio  # noqa: E402
-from omnibarta.catalog import Catalog  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
 from omnibarta.text import dataset  # noqa: E402
 
@@ -146,7 +146,7 @@ def main() -> int:
     lines += [f"| {i} | " + " | ".join(str(table[i, l]) for l in LANGUAGES) + " |" for i in ds.labels]
     lines += ["", f"Below {MINIMUM} examples (bn, en, banglish): " + (", ".join(f"{i}/{l} ({n})" for i, l, n in gaps) or "none"),
               "", "## Quality checks", "", "![lengths](figures/support_lengths_photos.png)", "",
-              f"- Median length in characters: " + ", ".join(f"{l} {int(np.median(v))}" for l, v in lengths.items() if v),
+              "- Median length in characters: " + ", ".join(f"{l} {int(np.median(v))}" for l, v in lengths.items() if v),
               f"- Sentences whose script does not fit their language label: {len(odd_script)}",
               f"- Invalid detail spans: {bad_spans}",
               f"- Sentences shared between training and another split: {leaks}",

@@ -24,10 +24,9 @@ import torch  # noqa: E402
 
 from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
-from omnibarta.metrics import error_rates  # noqa: E402
-from omnibarta.metrics import save_metrics  # noqa: E402
-from omnibarta.voice.asr import FasterWhisperASR  # noqa: E402
+from omnibarta.metrics import error_rates, save_metrics  # noqa: E402
 from omnibarta.voice import finetune_asr as asr  # noqa: E402
+from omnibarta.voice.asr import FasterWhisperASR  # noqa: E402
 
 BASE, TEST_CLIPS = "openai/whisper-small", 200
 

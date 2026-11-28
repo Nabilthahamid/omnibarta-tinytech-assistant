@@ -8,8 +8,8 @@ from dataclasses import dataclass, field
 from omnibarta.catalog import Product
 from omnibarta.chat import advisor as advice
 from omnibarta.chat import details, matcher
-from omnibarta.chat.tools import Shop
 from omnibarta.chat import responder as r
+from omnibarta.chat.tools import Shop
 from omnibarta.text.model import Understanding
 from omnibarta.vision.search import ImageResult
 

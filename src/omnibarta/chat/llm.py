@@ -12,11 +12,10 @@ from pathlib import Path
 
 import torch
 
-from omnibarta.language import bengali_ratio
 from omnibarta.chat import responder as r
+from omnibarta.language import bengali_ratio
 
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"  # Apache-2.0
-REWRITABLE = ("price", "stock", "delivery", "return_policy", "warranty", "order_status")
 _LANGUAGE = {"en": "English", "bn": "Bangla (Bengali script)", "banglish": "Banglish (Bangla in English letters)"}
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
 _LINK = re.compile(r"https?://\S+|[\w.+-]+@[\w-]+\.\w+")

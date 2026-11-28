@@ -4,17 +4,14 @@ import numpy as np
 import torch
 from fastapi.testclient import TestClient
 
-from omnibarta.text.examples import Example
-from omnibarta.chat.manager import DialogueManager, Session
-from omnibarta.chat import llm, reply_data
-from omnibarta.text import dataset, escalation
-from omnibarta.text.model import BiLSTMEncoder
-from omnibarta.text.model import Understanding
-from omnibarta.text.model import JointNLU
-from omnibarta.text import faq
-from app.server import create_app
 from app.auth import Accounts, RateLimit
+from app.server import create_app
+from omnibarta.chat import llm, reply_data
 from omnibarta.chat.engine import Engine
+from omnibarta.chat.manager import DialogueManager, Session
+from omnibarta.text import dataset, escalation, faq
+from omnibarta.text.examples import Example
+from omnibarta.text.model import BiLSTMEncoder, JointNLU, Understanding
 from omnibarta.voice import finetune_asr
 from omnibarta.voice.catalog_words import CatalogWords
 from tests.test_assistant import PRODUCTS, shop  # noqa: F401  (shop is a fixture)

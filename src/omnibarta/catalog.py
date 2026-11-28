@@ -24,7 +24,6 @@ from urllib.parse import quote, urlsplit, urlunsplit
 
 from PIL import Image
 from pydantic import BaseModel, ConfigDict, Field
-from rapidfuzz import fuzz, process, utils
 
 from omnibarta.media import sniff
 
@@ -278,14 +277,6 @@ class Catalog:
 
     def all(self) -> list[Product]:
         return [Product.model_validate_json(r[0]) for r in self.db.execute("SELECT data FROM products ORDER BY id")]
-
-    def search_by_name(self, query: str, limit: int = 5, minimum: float = 60.0) -> list[tuple[Product, float]]:
-        """Fuzzy match on product names (English letters only)."""
-        names = {r[0]: r[1] for r in self.db.execute("SELECT id, name FROM products")}
-        matches = process.extract(
-            query, names, scorer=fuzz.WRatio, processor=utils.default_process, limit=limit, score_cutoff=minimum
-        )
-        return [(self.get(key), float(score)) for _, score, key in matches]
 
     def close(self) -> None:
         self.db.close()

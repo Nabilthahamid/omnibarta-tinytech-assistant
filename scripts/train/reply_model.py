@@ -22,12 +22,11 @@ sys.path[:0] = [str(REPO / "src"), str(REPO)]
 import torch  # noqa: E402
 
 from omnibarta import tracking  # noqa: E402
-from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
-from omnibarta.text import examples as support_data  # noqa: E402
 from omnibarta.catalog import Catalog  # noqa: E402
-from omnibarta.metrics import rouge_l  # noqa: E402
-from omnibarta.metrics import save_metrics  # noqa: E402
 from omnibarta.chat import llm, reply_data  # noqa: E402
+from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
+from omnibarta.metrics import rouge_l, save_metrics  # noqa: E402
+from omnibarta.text import examples as support_data  # noqa: E402
 
 
 def encode(tokenizer, example) -> dict:

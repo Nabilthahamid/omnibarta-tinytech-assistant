@@ -85,10 +85,10 @@ def main(argv: list[str] | None = None) -> int:
 
     import uvicorn
 
-    from omnibarta.chat.engine import Engine
-    from app.server import create_app
     from app.auth import Accounts
     from app.protect import Public
+    from app.server import create_app
+    from omnibarta.chat.engine import Engine
 
     print("Loading models. This takes a moment...", flush=True)
     shop_dir = config.paths.data_root / "shop_public" if share else None

@@ -21,8 +21,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
-from omnibarta.config import load_config  # noqa: E402
 from omnibarta.catalog import Catalog, Photo, Product, Shop, summary  # noqa: E402
+from omnibarta.config import load_config  # noqa: E402
 
 logger = logging.getLogger("catalog")
 
@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None, shop: Shop | None = None) -> int:
         errors += shop.download_photos(product, output, known)
         if number % 20 == 0 or number == len(products):
             logger.info("%d/%d products, %d problems", number, len(products), len(errors))
-            write_jsonl(jsonl, products[:number] + products[number:])
+            write_jsonl(jsonl, products)  # progress is kept if the run is stopped
 
     write_jsonl(jsonl, products)
     catalog = Catalog(output / "catalog.db")

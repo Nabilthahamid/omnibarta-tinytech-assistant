@@ -144,8 +144,6 @@ def test_script_builds_the_catalog_and_resumes(tmp_path):
     mouse = catalog.get(2)
     assert mouse.variations[0].price_bdt == 1350.0 and mouse.variations[0].in_stock is False
     assert len(mouse.photos) == 2  # its own photo and the black variation; bad links are reported
-    assert catalog.search_by_name("sven mp80")[0][0].product_id == 1
-    assert catalog.search_by_name("zzzz unrelated") == []
     assert not any("elsewhere" in url for url in net.requested)
     report = (tmp_path / "reports" / "catalog.md").read_text(encoding="utf-8")
     assert "Problems (2)" in report

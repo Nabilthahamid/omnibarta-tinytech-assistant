@@ -2,11 +2,11 @@
 
 from fastapi.testclient import TestClient
 
-from omnibarta.text.model import Understanding
-from app.server import create_app
 from app.auth import Accounts
-from omnibarta.chat.engine import Engine
 from app.protect import BodyLimit, Public
+from app.server import create_app
+from omnibarta.chat.engine import Engine
+from omnibarta.text.model import Understanding
 from tests.test_assistant import shop  # noqa: F401  (a fixture)
 
 HOST = "demo-words.trycloudflare.com"

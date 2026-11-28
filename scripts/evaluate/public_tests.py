@@ -12,7 +12,6 @@ Writes reports/test_data.md.
 from __future__ import annotations
 
 import csv
-import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -20,16 +19,15 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
-from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.catalog import Catalog  # noqa: E402
-from omnibarta.text.examples import Example, load_intents  # noqa: E402
-from omnibarta.metrics import error_rates  # noqa: E402
-from omnibarta.metrics import save_metrics  # noqa: E402
+from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.media import load_image  # noqa: E402
-from omnibarta.text import dataset, train as trainer  # noqa: E402
+from omnibarta.metrics import error_rates, save_metrics  # noqa: E402
+from omnibarta.text import dataset  # noqa: E402
+from omnibarta.text import train as trainer  # noqa: E402
+from omnibarta.text.examples import Example, load_intents  # noqa: E402
 from omnibarta.text.model import NLU  # noqa: E402
-from omnibarta.vision.search import ImageEncoder  # noqa: E402
-from omnibarta.vision.search import ImageSearch  # noqa: E402
+from omnibarta.vision.search import ImageEncoder, ImageSearch  # noqa: E402
 
 
 def sheet(path: Path, required: tuple[str, ...]) -> list[dict]:

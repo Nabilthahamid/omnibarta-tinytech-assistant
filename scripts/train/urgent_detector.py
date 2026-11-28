@@ -25,7 +25,6 @@ from omnibarta.config import apply_environment, load_config  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
 from omnibarta.text import dataset, escalation  # noqa: E402
 
-
 MAX_FALSE_ALARMS = 0.02
 
 

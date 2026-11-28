@@ -54,7 +54,6 @@ TEXT: dict[str, dict[str, str]] = {
     "complaint": {"en": "I am sorry about this. I have recorded complaint {ticket} for our team. Contact: {contact}.", "bn": "আমরা দুঃখিত। আপনার অভিযোগ {ticket} নথিভুক্ত করেছি। যোগাযোগ: {contact}।", "banglish": "Amra dukkhito. Apnar complaint {ticket} record korechi. Jogajog: {contact}."},
     "clarify": {"en": "Sorry, I did not understand. You can ask about a product, price, stock, delivery, warranty, return or your order.", "bn": "দুঃখিত, বুঝতে পারিনি। পণ্য, দাম, স্টক, ডেলিভারি, ওয়ারেন্টি, রিটার্ন বা অর্ডার নিয়ে জিজ্ঞাসা করতে পারেন।", "banglish": "Dukkhito, bujhte pari ni. Product, dam, stock, delivery, warranty, return ba order niye jiggesh korte paren."},
     "out_of_scope": {"en": "I can only help with TinyTech products, orders and shop rules.", "bn": "আমি শুধু TinyTech-এর পণ্য, অর্ডার ও নিয়ম নিয়ে সাহায্য করতে পারি।", "banglish": "Ami shudhu TinyTech er product, order ar niyom niye help korte pari."},
-    "heard": {"en": "I heard: \"{text}\"", "bn": "আমি শুনেছি: \"{text}\"", "banglish": "Ami shunechi: \"{text}\""},
     "closest": {"en": "I could not find that exact model. The closest I have (reply with a number):",
                 "bn": "ঠিক ওই মডেলটি পাইনি। কাছাকাছি যা আছে (নম্বর লিখুন):",
                 "banglish": "Oi model ta paini. Kachakachi egula ache (number likhun):"},

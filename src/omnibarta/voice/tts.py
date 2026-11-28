@@ -9,11 +9,6 @@ VOICES = {"bn": "bn-BD-NabanitaNeural", "en": "en-US-AriaNeural", "mixed": "bn-B
           "banglish": "bn-BD-NabanitaNeural"}  # Banglish should be transliterated first  # fmt: skip
 
 
-class NoSpeech:
-    async def speak(self, text: str, language: str) -> bytes | None:
-        return None
-
-
 class EdgeSpeech:
     def __init__(self, timeout: float = 20.0) -> None:
         self.timeout = timeout

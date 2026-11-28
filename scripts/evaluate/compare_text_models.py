@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import gc
-import json
 import logging
 import shutil
 import sys
@@ -26,9 +25,9 @@ from sklearn.metrics import confusion_matrix, f1_score  # noqa: E402
 from omnibarta import tracking  # noqa: E402
 from omnibarta.config import apply_environment, hub_cache_dir, load_config  # noqa: E402
 from omnibarta.metrics import save_metrics  # noqa: E402
-from omnibarta.text import dataset, train as trainer  # noqa: E402
-from omnibarta.text.model import BiLSTMEncoder  # noqa: E402
-from omnibarta.text.model import NLU  # noqa: E402
+from omnibarta.text import dataset  # noqa: E402
+from omnibarta.text import train as trainer  # noqa: E402
+from omnibarta.text.model import NLU, BiLSTMEncoder  # noqa: E402
 
 SEEDS = (7, 123)  # extra XLM-RoBERTa runs beside the main seed-42 model
 

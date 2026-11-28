@@ -10,8 +10,8 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
-from omnibarta.text.examples import Example, short_name
 from omnibarta.chat import responder as r
+from omnibarta.text.examples import Example, short_name
 
 OPENERS = {
     "en": ["Sure! ", "Happy to help. ", "Thanks for asking. ", "Of course. ", ""],

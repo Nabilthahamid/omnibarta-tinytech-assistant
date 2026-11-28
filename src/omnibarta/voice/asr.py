@@ -7,7 +7,7 @@ import os
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any
 
 import numpy as np
 
@@ -39,14 +39,6 @@ class Transcript:
     language_probability: float = 0.0
     rejected_segments: int = 0
     device: str = "cpu"
-
-
-class ASRBackend(Protocol):
-    name: str
-
-    def transcribe(self, waveform: np.ndarray) -> Transcript:
-        """Transcribe mono float32 16 kHz audio."""
-        ...
 
 
 def _add_torch_libraries_to_path() -> None:

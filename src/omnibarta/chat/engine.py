@@ -13,18 +13,14 @@ from pathlib import Path
 
 import numpy as np
 
-from omnibarta.config import Config, hub_cache_dir
-from omnibarta.language import LanguageDetector
-from omnibarta.language import clean_text
-from omnibarta.text.examples import load_intents
+from omnibarta.chat import responder
+from omnibarta.chat.guardrails import REFUSAL, is_unsafe, redact
 from omnibarta.chat.manager import DialogueManager, Session
 from omnibarta.chat.tools import Shop
-from omnibarta.chat import responder
-from omnibarta.media import load_waveform
-from omnibarta.media import extract_audio
-from omnibarta.media import load_image
-from omnibarta.media import validate_media
-from omnibarta.chat.guardrails import REFUSAL, is_unsafe, redact
+from omnibarta.config import Config, hub_cache_dir
+from omnibarta.language import LanguageDetector, clean_text
+from omnibarta.media import extract_audio, load_image, load_waveform, validate_media
+from omnibarta.text.examples import load_intents
 from omnibarta.voice.catalog_words import CatalogWords
 
 logger = logging.getLogger(__name__)
@@ -63,13 +59,12 @@ class Engine:
     @classmethod
     def load(cls, config: Config, root: Path, reply_model: bool = False, shop_dir: Path | None = None) -> "Engine":
         """Load every available model. A missing optional model only switches that feature off."""
-        from omnibarta.voice.asr import FasterWhisperASR
         from omnibarta.text.escalation import Escalation
-        from omnibarta.text.model import NLU
         from omnibarta.text.faq import FAQ
+        from omnibarta.text.model import NLU
+        from omnibarta.vision.search import ImageEncoder, ImageSearch
+        from omnibarta.voice.asr import FasterWhisperASR
         from omnibarta.voice.tts import EdgeSpeech
-        from omnibarta.vision.search import ImageEncoder
-        from omnibarta.vision.search import ImageSearch
 
         cache = hub_cache_dir(config)
         catalog = config.paths.data_root / "catalog"

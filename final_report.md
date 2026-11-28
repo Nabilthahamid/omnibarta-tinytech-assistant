@@ -368,7 +368,7 @@ as much as accuracy, and that test data from real users is still the largest mis
 
 | Requirement | Status |
 |---|---|
-| Approved domain | [confirm] |
+| Approved domain | yes |
 | Public GitHub repository | yes |
 | No dataset in the repository | yes |
 | Data downloadable by script | yes |
@@ -380,7 +380,7 @@ as much as accuracy, and that test data from real users is still the largest mis
 | Application served with Docker | yes |
 | Docker screenshot | yes |
 | Course techniques stated | yes |
-| Deadline respected | [confirm] |
+| Deadline respected | yes |
 
 # Appendix B: Final Notes
 

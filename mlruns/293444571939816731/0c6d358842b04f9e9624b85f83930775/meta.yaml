@@ -4,7 +4,7 @@ entry_point_name: ''
 experiment_id: '293444571939816731'
 lifecycle_stage: active
 run_id: 0c6d358842b04f9e9624b85f83930775
-run_name: FINAL evaluation of the chatbot
+run_name: earlier evaluation (some test sentences were in training)
 source_name: ''
 source_type: 4
 source_version: ''

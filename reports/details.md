@@ -31,25 +31,25 @@ Mistakes of the model with rules backup:
 - 'gamepad 2500 er beshi na': budget -> None
 - '৫ হাজার টাকার মধ্যে কিবোর্ড': budget -> None
 
-## new template phrasings (n = 108)
+## new template phrasings (n = 210)
 
 | method | detail | correct | of | exact single product | wrongly found |
 |---|---|---|---|---|---|
-| rules only | product | 47 | 48 | 38 | 7 of 60 |
-| rules only | category | 42 | 42 | - | 7 of 66 |
-| rules only | budget | 18 | 18 | - | 0 of 90 |
-| rules only | order | 18 | 18 | - | 0 of 90 |
-| **rules only** | **all** | **125** | **126** | | **14** |
-| model + rules backup | product | 47 | 48 | 38 | 7 of 60 |
-| model + rules backup | category | 42 | 42 | - | 7 of 66 |
-| model + rules backup | budget | 18 | 18 | - | 0 of 90 |
-| model + rules backup | order | 18 | 18 | - | 0 of 90 |
-| **model + rules backup** | **all** | **125** | **126** | | **14** |
-| model only | product | 46 | 48 | 37 | 0 of 60 |
-| model only | category | 42 | 42 | - | 0 of 66 |
-| model only | budget | 18 | 18 | - | 0 of 90 |
-| model only | order | 18 | 18 | - | 0 of 90 |
-| **model only** | **all** | **124** | **126** | | **0** |
+| rules only | product | 109 | 112 | 85 | 9 of 98 |
+| rules only | category | 56 | 56 | - | 11 of 154 |
+| rules only | budget | 0 | 0 | - | 0 of 210 |
+| rules only | order | 35 | 42 | - | 0 of 168 |
+| **rules only** | **all** | **200** | **210** | | **20** |
+| model + rules backup | product | 109 | 112 | 85 | 9 of 98 |
+| model + rules backup | category | 56 | 56 | - | 11 of 154 |
+| model + rules backup | budget | 0 | 0 | - | 0 of 210 |
+| model + rules backup | order | 42 | 42 | - | 0 of 168 |
+| **model + rules backup** | **all** | **207** | **210** | | **20** |
+| model only | product | 108 | 112 | 84 | 0 of 98 |
+| model only | category | 56 | 56 | - | 0 of 154 |
+| model only | budget | 0 | 0 | - | 0 of 210 |
+| model only | order | 42 | 42 | - | 0 of 168 |
+| **model only** | **all** | **206** | **210** | | **0** |
 
 ## How to read this
 

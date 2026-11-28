@@ -85,83 +85,83 @@
   "new template phrasings": {
     "rules only": {
       "product": {
-        "n": 48,
-        "correct": 47,
-        "exact": 38,
-        "false": 7,
-        "empty": 60
+        "n": 112,
+        "correct": 109,
+        "exact": 85,
+        "false": 9,
+        "empty": 98
       },
       "category": {
-        "n": 42,
-        "correct": 42,
-        "false": 7,
-        "empty": 66
+        "n": 56,
+        "correct": 56,
+        "false": 11,
+        "empty": 154
       },
       "budget": {
-        "n": 18,
-        "correct": 18,
+        "n": 0,
+        "correct": 0,
         "false": 0,
-        "empty": 90
+        "empty": 210
       },
       "order": {
-        "n": 18,
-        "correct": 18,
+        "n": 42,
+        "correct": 35,
         "false": 0,
-        "empty": 90
+        "empty": 168
       }
     },
     "model + rules backup": {
       "product": {
-        "n": 48,
-        "correct": 47,
-        "exact": 38,
-        "false": 7,
-        "empty": 60
+        "n": 112,
+        "correct": 109,
+        "exact": 85,
+        "false": 9,
+        "empty": 98
       },
       "category": {
-        "n": 42,
-        "correct": 42,
-        "false": 7,
-        "empty": 66
+        "n": 56,
+        "correct": 56,
+        "false": 11,
+        "empty": 154
       },
       "budget": {
-        "n": 18,
-        "correct": 18,
+        "n": 0,
+        "correct": 0,
         "false": 0,
-        "empty": 90
+        "empty": 210
       },
       "order": {
-        "n": 18,
-        "correct": 18,
+        "n": 42,
+        "correct": 42,
         "false": 0,
-        "empty": 90
+        "empty": 168
       }
     },
     "model only": {
       "product": {
-        "n": 48,
-        "correct": 46,
-        "exact": 37,
+        "n": 112,
+        "correct": 108,
+        "exact": 84,
         "false": 0,
-        "empty": 60
+        "empty": 98
       },
       "category": {
+        "n": 56,
+        "correct": 56,
+        "false": 0,
+        "empty": 154
+      },
+      "budget": {
+        "n": 0,
+        "correct": 0,
+        "false": 0,
+        "empty": 210
+      },
+      "order": {
         "n": 42,
         "correct": 42,
         "false": 0,
-        "empty": 66
-      },
-      "budget": {
-        "n": 18,
-        "correct": 18,
-        "false": 0,
-        "empty": 90
-      },
-      "order": {
-        "n": 18,
-        "correct": 18,
-        "false": 0,
-        "empty": 90
+        "empty": 168
       }
     }
   }

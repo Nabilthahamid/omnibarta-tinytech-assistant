@@ -157,7 +157,9 @@ Another run with different settings, for comparison:
 ```
 
 New products on the website: run `scripts\prepare\get_products.py --url https://tinytechbd.com`,
-then `scripts\train\photo_search.py --index-only`, then restart the app.
+then `scripts\train\photo_search.py --index-only`, then restart the app. Before running
+`final_report.py` or `detail_reading.py` after that, train the text model again: their unseen test
+sentences are worked out from the product list used in training.
 
 Tests: `.\.venv\Scripts\python.exe -m pytest tests -q`
 
@@ -188,10 +190,10 @@ over 100 MB; they stay on the training computer, and training recreates them.
 | text-model-comparison | 5 | BiLSTM, MuRIL, BanglaBERT, XLM-RoBERTa with two other seeds |
 | speech-model | 1 | Whisper small on Bangla speech, 2500 steps |
 | reply-model | 1 | Qwen2.5-1.5B with QLoRA, 700 steps |
-| final-evaluation | 2 | the whole assistant, before and after the photo model was chosen |
+| final-evaluation | 3 | the whole assistant; only the FINAL run tests it on sentences never used in training |
 
-In each experiment with three runs, one earlier run has the same settings as the FINAL run and got
-the same scores, which shows the result can be repeated. The speech and reply runs were saved after training, so their
+In each training experiment with three runs, one earlier run has the same settings as the FINAL run
+and got the same scores, which shows the result can be repeated. The speech and reply runs were saved after training, so their
 *Duration* column shows only the saving time; the measured training time is in the run's
 description and in the metric `training_minutes`.
 
@@ -227,12 +229,13 @@ Measured on data not used for training. Details in `reports/`.
 | Shop answers (e5) | 34 answerable test questions | right answer first 76.5% | untrained 50.0%, keyword search 35.3% |
 | Photo search (SigLIP 2) | 160 held-out shop photos | first 66.9%, top five 88.7% | untrained 55.0%, 80.0% |
 | Photo search | 299 Amazon photos of products not sold | 0% wrongly accepted | |
-| Urgent messages | 19 urgent developer messages | 84.2% found, no false alarm | rules only 47.4% |
+| Urgent messages | 19 urgent and 19 ordinary developer messages | 84.2% found, no false alarm | rules only 47.4% |
+| Urgent messages | 12 urgent among 1,745 held-out sentences | 66.7% found; 14.5% of alarms right | rules only 50.0% found |
 | Bangla speech | 200 FLEURS clips, word error rate | Whisper large-v3 76.9% (used) | fine-tuned small 78.3%, untrained small 113.0% |
 | Reply model (QLoRA) | 240 products not seen in training | adds unsupported facts 0% | untrained 23.3% |
-| Whole assistant | 144 scripted conversations | 97.2% task success, no other customer's data shown | |
+| Whole assistant | 144 scripted conversations, sentences not used in training | 97.2% task success, no other customer's data shown | |
 
-Speed and memory: text replies in 0.02 s, photo in 0.04 s, voice in 3.9 s (95th percentile), 4.5 GB
+Speed and memory: text replies in 0.02 s, photo in 0.04 s, voice in 4.0 s (95th percentile), 4.6 GB
 of GPU memory. Pass marks: **17 met, 3 missed** (urgent recall, "no answer" precision, Bangla
 speech) and **5 not measured** because they need real customers.
 

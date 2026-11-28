@@ -38,7 +38,9 @@ Not for: public or commercial use, payments, or decisions about a real customer'
 | Products the shop does not sell | 299 Amazon catalog photos | 97.3% "not found", 0% wrong match |
 | Bangla speech, large-v3 (used) | 200 FLEURS clips | 76.9% word errors |
 | Bangla speech, fine-tuned small (not used) | same | 78.3% word errors |
-| Whole assistant | 144 developer-written scripted conversations | 97.2% task success |
+| Urgent messages | 19 urgent and 19 ordinary developer messages | 84.2% found, no false alarm |
+| Urgent messages | 1,745 held-out sentences, 12 urgent | 66.7% found, 14.5% of alarms right |
+| Whole assistant | 144 developer-written scripted conversations, sentences not used in training | 97.2% task success |
 
 All pass marks and their status are in `reports/final.md`.
 
@@ -50,7 +52,8 @@ All pass marks and their status are in `reports/final.md`.
 - BanglaBERT scored higher than the used text model on the public Bangla test.
 - Photo search can fail on angles or backgrounds unlike the shop's pictures.
 - Photo and urgent settings were chosen on their test sets, so those scores are optimistic.
-- Urgent complaints can be missed (84% found on a small developer list).
+- Urgent complaints can be missed (84% found on a small developer list, 67% on 12 held-out ones), and
+  most urgent alarms on held-out sentences were false.
 - No evaluation with real customers, phone photos, shop voice recordings or human ratings.
 
 ## Safety and privacy

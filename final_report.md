@@ -171,7 +171,9 @@ Training scripts send each run to an MLflow server started with Docker Compose. 
 reports and training-curve plots). The `mlruns/` folder is part of the repository; only weight files
 above GitHub's size limit are left out.
 
-There are 21 runs in eight experiments: 19 training runs and 2 evaluations of the whole assistant.
+There are 22 runs in eight experiments: 19 training runs and 3 evaluations of the whole assistant.
+A review found that the first two evaluations used some test sentences that had also been used in
+training. The third, final evaluation uses only unseen sentences; task success stayed at 97.2%.
 
 ![All training runs in MLflow](screenshots/mlflow_runs.png)
 
@@ -213,10 +215,11 @@ epochs at 1e-5 on validation (best macro-F1 0.858 against 0.757) and on the publ
 | Photo Recall@1 | 684 altered photos | 85.1% | untrained 67.8% |
 | Unknown product wrongly accepted | 299 Amazon photos | 0% | |
 | Urgent recall / precision | 38 developer messages | 84.2% / 100% | rules only recall 47.4% |
+| Urgent recall / precision | 1,745 held-out sentences, 12 urgent | 66.7% / 14.5% | rules only 50.0% / 35.3% |
 | Bangla word error rate | 200 FLEURS clips | large-v3 76.9%, fine-tuned small 78.3% | untrained small 113.0% |
 | Reply adds unsupported facts | 240 unseen products | 0% | untrained 23.3% |
-| Task success, whole assistant | 144 scripted conversations | 97.2% | |
-| Reply time, 95th percentile | text / photo / voice | 0.02 / 0.04 / 3.9 s | |
+| Task success, whole assistant | 144 scripted conversations, unseen sentences | 97.2% | |
+| Reply time, 95th percentile | text / photo / voice | 0.02 / 0.04 / 4.0 s | |
 
 **Comparison of text models** on the public Bangla e-commerce test:
 
@@ -337,7 +340,8 @@ change over time.
 - Bangla speech is often transcribed wrongly.
 - Banglish is understood less well than Bangla or English.
 - About half of unrelated English requests are treated as shop questions.
-- Some urgent complaints are missed.
+- Some urgent complaints are missed, and on held-out ordinary sentences most urgent alarms are
+  false (2.7% of ordinary sentences raise one).
 - There is no test with real customers, their phone photos or recordings, or human ratings of replies.
 - Several test sets were written by the developer, and the public Bangla test is mostly
   machine-generated.

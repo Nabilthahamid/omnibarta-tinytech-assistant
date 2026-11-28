@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 from typing import Literal
 
@@ -122,6 +123,13 @@ def hub_cache_dir(config: Config) -> Path:
     return config.paths.hf_home / "hub"
 
 
+def utf8_output() -> None:
+    """Print Bangla (and MLflow's symbols) also when Windows sends the output to a file or a pipe."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 def apply_environment(config: Config, offline: bool = False) -> None:
     """Point model downloads at the configured drive unless the user already set it.
 
@@ -130,6 +138,7 @@ def apply_environment(config: Config, offline: bool = False) -> None:
 
     Must run before ``transformers`` or ``huggingface_hub`` are imported.
     """
+    utf8_output()
     os.environ.setdefault("HF_HOME", str(config.paths.hf_home))
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
     if offline:

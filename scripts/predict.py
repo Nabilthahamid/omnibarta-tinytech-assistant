@@ -35,7 +35,6 @@ def main(argv: list[str] | None = None) -> int:
     for path in (args.photo, args.audio):
         if path and not path.is_file():
             parser.error(f"file not found: {path}")
-    sys.stdout.reconfigure(encoding="utf-8")
     config = load_config()
     apply_environment(config, offline=True)
     if not args.audio:  # the speech model is large; load it only for a recording

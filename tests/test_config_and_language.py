@@ -1,12 +1,13 @@
 """Settings, text cleaning and language detection."""
 
 import os
+import sys
 import unicodedata
 
 import pytest
 from pydantic import ValidationError
 
-from omnibarta.config import apply_environment, load_config, local_tool
+from omnibarta.config import apply_environment, load_config, local_tool, utf8_output
 from omnibarta.language import (
     LanguageDetector,
     bengali_ratio,
@@ -43,6 +44,14 @@ def test_answering_does_not_need_the_internet(monkeypatch):
     assert "HF_HUB_OFFLINE" not in os.environ
     apply_environment(load_config(), offline=True)
     assert os.environ["HF_HUB_OFFLINE"] == "1"
+
+
+def test_bangla_can_be_printed_into_a_file(tmp_path, monkeypatch):
+    with (tmp_path / "out.txt").open("w", encoding="cp1252") as redirected:  # as Windows opens it
+        monkeypatch.setattr(sys, "stdout", redirected)
+        utf8_output()
+        print("দাম ৳৫০০ 🏃")
+    assert "দাম" in (tmp_path / "out.txt").read_text(encoding="utf-8")
 
 
 def test_unknown_config_key_is_rejected(tmp_path):

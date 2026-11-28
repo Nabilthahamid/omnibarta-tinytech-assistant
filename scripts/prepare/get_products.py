@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 from omnibarta.catalog import Catalog, Photo, Product, Shop, summary  # noqa: E402
-from omnibarta.config import load_config  # noqa: E402
+from omnibarta.config import load_config, utf8_output  # noqa: E402
 
 logger = logging.getLogger("catalog")
 
@@ -61,6 +61,7 @@ def main(argv: list[str] | None = None, shop: Shop | None = None) -> int:
     parser.add_argument("--output", type=Path, help="default: <data_root>/catalog")
     parser.add_argument("--config")
     args = parser.parse_args(argv)
+    utf8_output()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = load_config(args.config)
     output = args.output or config.paths.data_root / "catalog"

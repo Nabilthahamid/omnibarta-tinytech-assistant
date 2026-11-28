@@ -297,7 +297,7 @@ of a wrong file type were tested against it.
 
 # 6 Repository and Reproducibility
 
-**Repository:** [GitHub address]
+**Repository:** https://github.com/Nabilthahamid/omnibarta-tinytech-assistant
 
 ## 6.1 Contents
 
@@ -369,7 +369,7 @@ as much as accuracy, and that test data from real users is still the largest mis
 | Requirement | Status |
 |---|---|
 | Approved domain | [confirm] |
-| Public GitHub repository | [to do] |
+| Public GitHub repository | yes |
 | No dataset in the repository | yes |
 | Data downloadable by script | yes |
 | MLflow tracking used | yes |

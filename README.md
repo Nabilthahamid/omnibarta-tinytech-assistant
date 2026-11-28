@@ -33,7 +33,7 @@ Model details: [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
 ## Setup from a fresh clone
 
 ```powershell
-git clone -c core.longpaths=true <your-repository-url> omnibarta-project
+git clone -c core.longpaths=true https://github.com/Nabilthahamid/omnibarta-tinytech-assistant.git omnibarta-project
 cd omnibarta-project
 
 py -3.11 -m venv .venv
@@ -167,7 +167,7 @@ To only **look at the training runs**, no Python, GPU, data or training is neede
 repository, start Docker Desktop and run the first command below.
 
 ```powershell
-git clone -c core.longpaths=true <your-repository-url> omnibarta-project
+git clone -c core.longpaths=true https://github.com/Nabilthahamid/omnibarta-tinytech-assistant.git omnibarta-project
 cd omnibarta-project
 
 docker compose up -d mlflow     # then open http://127.0.0.1:5000

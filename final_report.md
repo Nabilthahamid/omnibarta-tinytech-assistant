@@ -2,9 +2,9 @@
 institute: Advanced Training on Semiconductor and ICT Technology, BRAC University
 kind: Final Capstone Project
 title: "OmniBarta Support: a Bangla, English and Banglish customer-support assistant with voice and photo input"
-author: "[Your full name]"
-trainee: "100XXXXX"
-date: "XX November 2026"
+author: "Md. Nabil Thahamid Chowdhury"
+trainee: "1000127525"
+date: "28 November 2026"
 batch: SICIP Batch 2
 ---
 
@@ -177,10 +177,10 @@ There are 21 runs in eight experiments: 19 training runs and 2 evaluations of th
 
 | Experiment | Run | Main score | Kept |
 |---|---|---|---|
-| Text model | 8 epochs, 3e-5 | validation macro-F1 0.857 | yes |
-| Text model | 4 epochs, 1e-5 | validation macro-F1 0.756 | |
-| Shop answers | 6 epochs, 5e-5 | validation: 0.676 answered correctly, 0.917 refused correctly | yes |
-| Shop answers | 12 epochs, 2e-5 | validation: 0.647 answered correctly, 0.917 refused correctly | |
+| Text model | 8 epochs, 3e-5 | best validation macro-F1 0.858 (epoch 6) | yes |
+| Text model | 4 epochs, 1e-5 | best validation macro-F1 0.757 (epoch 3) | |
+| Shop answers | 6 epochs, 5e-5 | best epoch (3), validation: 0.647 answered correctly, 1.000 refused correctly | yes |
+| Shop answers | 12 epochs, 2e-5 | best epoch (8), validation: 0.618 answered correctly, 1.000 refused correctly | |
 | Photo search | 200 steps, 1e-3 | held-out Recall@1 0.669 | yes |
 | Photo search | 600 steps, 3e-4 | held-out Recall@1 0.644 | |
 | Urgent detector | C = 4 | recall 0.842 | yes |
@@ -194,7 +194,7 @@ same scores.
 ![Photo search runs](screenshots/mlflow_photo_runs.png)
 
 **Best run of the main model and why.** For the text model, 8 epochs at 3e-5 is clearly better than 4
-epochs at 1e-5 on validation (macro-F1 0.857 against 0.756) and on the public test (84.2% against
+epochs at 1e-5 on validation (best macro-F1 0.858 against 0.757) and on the public test (84.2% against
 67.1% correct). The shorter, slower run had not finished learning.
 
 ![Training curves of the text model](screenshots/mlflow_text_curves.png)

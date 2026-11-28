@@ -61,6 +61,10 @@ The page opens at http://127.0.0.1:8765. Type a message, press **Photo** to uplo
 or press **Talk** to speak. Press `Ctrl+C` to stop. After setup the app works without internet
 (spoken replies and the public link need it).
 
+With **Auto language**, speech is read as English only when Whisper is at least 60% sure, otherwise as
+Bangla (`auto_english_min` in [configs/base.yaml](configs/base.yaml)). Choosing a language in the list
+skips this detection.
+
 | option | effect |
 |---|---|
 | `--no-voice` | start faster without the speech model |

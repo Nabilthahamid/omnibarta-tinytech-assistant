@@ -101,15 +101,29 @@ class FasterWhisperASR:
             )
         return self._models[device]
 
-    def _run(self, waveform: np.ndarray, device: str) -> Transcript:
-        segments, info = self._model(device).transcribe(
+    def _decode(self, waveform: np.ndarray, device: str, language: str | None):
+        return self._model(device).transcribe(
             waveform,
-            language=self.config.language,
+            language=language,
             beam_size=self.config.beam_size,
             vad_filter=self.config.vad_filter,
             multilingual=self.config.multilingual,
             condition_on_previous_text=False,  # limits repetition loops on noisy audio
         )
+
+    def _run(self, waveform: np.ndarray, device: str) -> Transcript:
+        segments, info = self._decode(waveform, device, self.config.language)
+        language, probability = info.language, info.language_probability
+        sure = self.config.auto_english_min
+        if self.config.language is None and sure is not None:
+            # Customers speak Bangla or English. Whisper often takes short Bangla speech for another
+            # language, but rarely mistakes English. Text is decoded only when read, so this is cheap.
+            wanted = "en" if language == "en" and probability >= sure else "bn"
+            if wanted != language:
+                logger.info("detected %s (%.2f): reading it as %s", language, probability, wanted)
+                probability = dict(getattr(info, "all_language_probs", None) or []).get(wanted, 0.0)
+                language = wanted
+                segments, info = self._decode(waveform, device, wanted)
         accepted: list[TranscriptSegment] = []
         rejected = 0
         for segment in segments:  # a generator: inference errors surface here
@@ -129,8 +143,8 @@ class FasterWhisperASR:
         return Transcript(
             text=" ".join(s.text for s in accepted),
             segments=accepted,
-            language=info.language if accepted else None,
-            language_probability=float(info.language_probability) if accepted else 0.0,
+            language=language if accepted else None,
+            language_probability=float(probability) if accepted else 0.0,
             rejected_segments=rejected,
             device=device,
         )

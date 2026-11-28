@@ -59,6 +59,8 @@ class ASRConfig(_Strict):
     vad_filter: bool = True
     multilingual: bool = False
     language: str | None = None
+    # automatic mode: English only if Whisper is at least this sure, else Bangla; None: any language
+    auto_english_min: float | None = Field(0.6, ge=0, le=1)
     beam_size: int = Field(5, ge=1)
     min_avg_logprob: float = -1.0
     max_no_speech_prob: float = Field(0.8, ge=0, le=1)

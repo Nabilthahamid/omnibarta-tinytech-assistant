@@ -49,6 +49,32 @@ def test_low_confidence_and_silent_segments_are_rejected():
     assert result.device == "cpu"
 
 
+@pytest.mark.parametrize("detected,chance,chosen", [("ml", 0.7, "bn"), ("en", 0.4, "bn"), ("en", 0.9, "en"),
+                                                   ("bn", 0.3, "bn")])  # fmt: skip
+def test_automatic_mode_reads_bangla_unless_clearly_english(detected, chance, chosen):
+    asked = []
+
+    class Model:
+        def __init__(self, *args, **options):
+            pass
+
+        def transcribe(self, wave, **options):
+            asked.append(options["language"])
+            heard = options["language"] or detected
+            info = SimpleNamespace(language=heard, language_probability=chance, all_language_probs=[(detected, chance)])
+            return iter([segment(heard)]), info
+
+    result = FasterWhisperASR(model_factory=Model, cuda_device_count=lambda: 0).transcribe(WAVE)
+    assert asked == ([None] if chosen == detected else [None, chosen])  # decoded again only when changed
+    assert result.language == chosen and result.text == chosen
+
+
+def test_a_chosen_language_is_not_second_guessed():
+    config = CONFIG.asr.model_copy(update={"language": "hi"})
+    result = FasterWhisperASR(config, model_factory=factory([segment("x")]), cuda_device_count=lambda: 0)
+    assert result.transcribe(WAVE).text == "x"
+
+
 def test_nothing_accepted_reports_no_language():
     asr = FasterWhisperASR(model_factory=factory([segment("x", logprob=-9)]), cuda_device_count=lambda: 0)
     result = asr.transcribe(WAVE)

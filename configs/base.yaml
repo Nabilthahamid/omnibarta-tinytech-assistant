@@ -28,6 +28,7 @@ asr:                       # speech to text
   vad_filter: true
   multilingual: false        # true re-detects the language per segment (code switching)
   language: null             # force e.g. "bn"; null = detect
+  auto_english_min: 0.6      # detected speech is English only if this sure, else Bangla; null: any language
   beam_size: 5
   min_avg_logprob: -1.0      # reject segments below this
   max_no_speech_prob: 0.8    # reject segments that are probably silence

@@ -1,7 +1,5 @@
-# Downloaded data, trained models, environments, tools and secrets
+# Downloaded data, environments, tools and secrets
 /data/
-/models/*
-!/models/README.md
 /.venv/
 /.hf/
 /.tools/
@@ -13,7 +11,5 @@ __pycache__/
 *.key
 
 # MLflow runs are committed as evidence of training (do not ignore mlruns/).
-# Only the large model weights inside them are left out: GitHub refuses files over 100 MB.
+# Large model weights, here and in models/, are stored with Git LFS (see .gitattributes).
 /mlruns/.trash/
-/mlruns/**/model.pt
-/mlruns/**/*.safetensors

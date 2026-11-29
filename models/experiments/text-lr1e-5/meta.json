@@ -1,0 +1,247 @@
+{
+  "labels": [
+    "cancel_order",
+    "complaint",
+    "contact_human",
+    "delivery",
+    "discount",
+    "greet",
+    "order_status",
+    "out_of_scope",
+    "payment",
+    "price",
+    "product_details",
+    "product_search",
+    "return_policy",
+    "stock",
+    "thanks",
+    "warranty"
+  ],
+  "temperature": 1.0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.3799,
+      "val": {
+        "n": 1040,
+        "accuracy": 0.5452,
+        "macro_f1": 0.4776
+      },
+      "seconds": 37
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.4834,
+      "val": {
+        "n": 1040,
+        "accuracy": 0.7385,
+        "macro_f1": 0.7239
+      },
+      "seconds": 37
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9552,
+      "val": {
+        "n": 1040,
+        "accuracy": 0.7692,
+        "macro_f1": 0.7567
+      },
+      "seconds": 36
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7525,
+      "val": {
+        "n": 1040,
+        "accuracy": 0.7683,
+        "macro_f1": 0.756
+      },
+      "seconds": 36
+    }
+  ],
+  "results": {
+    "new phrasings (templates)": {
+      "TF-IDF baseline": {
+        "all": {
+          "n": 249,
+          "accuracy": 0.8835,
+          "macro_f1": 0.7835
+        },
+        "banglish": {
+          "n": 92,
+          "accuracy": 0.8804,
+          "macro_f1": 0.8488
+        },
+        "bn": {
+          "n": 61,
+          "accuracy": 0.8197,
+          "macro_f1": 0.6189
+        },
+        "en": {
+          "n": 96,
+          "accuracy": 0.9271,
+          "macro_f1": 0.8257
+        }
+      },
+      "XLM-RoBERTa (trained)": {
+        "all": {
+          "n": 249,
+          "accuracy": 0.8313,
+          "macro_f1": 0.7372
+        },
+        "banglish": {
+          "n": 92,
+          "accuracy": 0.7826,
+          "macro_f1": 0.733
+        },
+        "bn": {
+          "n": 61,
+          "accuracy": 0.6885,
+          "macro_f1": 0.6417
+        },
+        "en": {
+          "n": 96,
+          "accuracy": 0.9688,
+          "macro_f1": 0.7753
+        }
+      }
+    },
+    "public Bangla e-commerce test": {
+      "TF-IDF baseline": {
+        "all": {
+          "n": 639,
+          "accuracy": 0.7919,
+          "macro_f1": 0.7945
+        },
+        "banglish": {
+          "n": 193,
+          "accuracy": 0.8135,
+          "macro_f1": 0.803
+        },
+        "bn": {
+          "n": 223,
+          "accuracy": 0.7354,
+          "macro_f1": 0.7376
+        },
+        "en": {
+          "n": 188,
+          "accuracy": 0.8138,
+          "macro_f1": 0.8053
+        },
+        "mixed": {
+          "n": 35,
+          "accuracy": 0.9143,
+          "macro_f1": 0.9012
+        }
+      },
+      "XLM-RoBERTa (trained)": {
+        "all": {
+          "n": 639,
+          "accuracy": 0.6714,
+          "macro_f1": 0.652
+        },
+        "banglish": {
+          "n": 193,
+          "accuracy": 0.5389,
+          "macro_f1": 0.5014
+        },
+        "bn": {
+          "n": 223,
+          "accuracy": 0.7534,
+          "macro_f1": 0.7092
+        },
+        "en": {
+          "n": 188,
+          "accuracy": 0.7074,
+          "macro_f1": 0.6849
+        },
+        "mixed": {
+          "n": 35,
+          "accuracy": 0.6857,
+          "macro_f1": 0.6443
+        }
+      }
+    },
+    "other-topic Bangla requests (MASSIVE)": {
+      "TF-IDF baseline": {
+        "all": {
+          "n": 148,
+          "accuracy": 0.973,
+          "macro_f1": 0.9863
+        },
+        "bn": {
+          "n": 148,
+          "accuracy": 0.973,
+          "macro_f1": 0.9863
+        }
+      },
+      "XLM-RoBERTa (trained)": {
+        "all": {
+          "n": 148,
+          "accuracy": 0.8784,
+          "macro_f1": 0.9353
+        },
+        "bn": {
+          "n": 148,
+          "accuracy": 0.8784,
+          "macro_f1": 0.9353
+        }
+      }
+    },
+    "shop probe (written by the developer)": {
+      "TF-IDF baseline": {
+        "all": {
+          "n": 56,
+          "accuracy": 0.8393,
+          "macro_f1": 0.8332
+        },
+        "banglish": {
+          "n": 19,
+          "accuracy": 0.9474,
+          "macro_f1": 0.9583
+        },
+        "bn": {
+          "n": 17,
+          "accuracy": 0.8824,
+          "macro_f1": 0.8333
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.7,
+          "macro_f1": 0.6312
+        }
+      },
+      "XLM-RoBERTa (trained)": {
+        "all": {
+          "n": 56,
+          "accuracy": 0.875,
+          "macro_f1": 0.8505
+        },
+        "banglish": {
+          "n": 19,
+          "accuracy": 0.7895,
+          "macro_f1": 0.7167
+        },
+        "bn": {
+          "n": 17,
+          "accuracy": 0.9412,
+          "macro_f1": 0.9167
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.9,
+          "macro_f1": 0.8417
+        }
+      }
+    }
+  },
+  "slots": {
+    "new phrasings (templates)": {
+      "details": 197,
+      "precision": 0.9492,
+      "recall": 0.9492,
+      "f1": 0.9492
+    }
+  }
+}

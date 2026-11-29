@@ -1,0 +1,27 @@
+{
+  "use_for_bangla": false,
+  "results": {
+    "whisper-small, untrained": {
+      "n": 200,
+      "wer": 1.1296954314720813,
+      "cer": 1.017254343266453
+    },
+    "whisper-small, fine-tuned": {
+      "n": 200,
+      "wer": 0.7786802030456853,
+      "cer": 0.4942419565475484
+    },
+    "fine-tuned, as used by the assistant (faster-whisper)": {
+      "n": 200,
+      "wer": 0.782741116751269,
+      "cer": 0.43215006529739997,
+      "seconds_per_clip": 1.65
+    },
+    "large-v3, as used before (faster-whisper)": {
+      "n": 200,
+      "wer": 0.7685279187817259,
+      "cer": 0.36732755550279,
+      "seconds_per_clip": 3.73
+    }
+  }
+}

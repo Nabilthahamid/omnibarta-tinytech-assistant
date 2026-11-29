@@ -168,8 +168,8 @@ photo thresholds are set so that at most 5% of unknown products are accepted.
 Training scripts send each run to an MLflow server started with Docker Compose. A run holds its
 **parameters** (base model, epochs or steps, learning rate, batch size, seed, data sizes),
 **metrics** (loss and validation scores per step, final test scores), and **artifacts** (model files,
-reports and training-curve plots). The `mlruns/` folder is part of the repository; only weight files
-above GitHub's size limit are left out.
+reports and training-curve plots). The `mlruns/` folder is part of the repository; its large weight
+files are stored with Git LFS.
 
 There are 22 runs in eight experiments: 19 training runs and 3 evaluations of the whole assistant.
 A review found that the first two evaluations used some test sentences that had also been used in
@@ -318,12 +318,12 @@ of a wrong file type were tested against it.
 | `tests/` | automatic tests |
 | `screenshots/` | application, Docker and MLflow |
 | `mlruns/` | MLflow runs |
-| `models/`, `data/` | created by the scripts; only a description of `models/` is committed |
+| `models/`, `data/` | trained models are committed, large weight files with Git LFS; data is not committed |
 
 ## 6.2 What Is Not Committed
 
-Raw and downloaded data, virtual environments, model caches, credentials, accounts and large weight
-files are excluded by `.gitignore`. `mlruns/` is not ignored.
+Raw and downloaded data, virtual environments, model caches, credentials and accounts are excluded by
+`.gitignore`. `mlruns/` and `models/` are not ignored.
 
 ## 6.3 Order of Reproduction
 

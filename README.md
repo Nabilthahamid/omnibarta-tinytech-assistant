@@ -46,6 +46,17 @@ docker compose up -d mlflow        # training is recorded here: http://127.0.0.1
 & $py scripts\setup.py             # downloads data and models, collects products, trains
 ```
 
+The trained models are in the repository, stored with [Git LFS](https://git-lfs.com). With Git LFS
+installed, `git clone` also downloads them (about 3.6 GB). GitHub's free allowance for these
+downloads is limited each month, so clone without them if you do not need them
+(see [Trained models](models/README.md)). `setup.py` trains the app's models again and replaces the
+downloaded ones. To run the downloaded models instead, replace the `setup.py` line with:
+
+```powershell
+& $py scripts\prepare\download.py --app
+& $py scripts\prepare\get_products.py --url https://tinytechbd.com
+```
+
 `scripts/setup.py` downloads everything into `data/` and `.hf/` (both ignored by Git), reads the
 product list and photos from the shop website, and trains the four models the app needs: text
 understanding, urgent messages, shop answers and photo search. Speech uses Whisper large-v3 as
@@ -105,7 +116,7 @@ Voice input (a spoken English question; the page shows what was heard):
 
 ## Docker
 
-The image holds the code and packages. Data and models are mounted from this folder, so run the
+The image holds the code and packages. Data and models are mounted from this folder, so complete the
 setup above first. Stop any app already using port 8765.
 
 ```powershell
@@ -170,9 +181,11 @@ Tests: `.\.venv\Scripts\python.exe -m pytest tests -q`
 ## MLflow experiment tracking
 
 To only **look at the training runs**, no Python, GPU, data or training is needed: clone the
-repository, start Docker Desktop and run the first command below.
+repository, start Docker Desktop and run the first command below. The first line skips the large model
+files, which are not needed for this.
 
 ```powershell
+$env:GIT_LFS_SKIP_SMUDGE = "1"
 git clone -c core.longpaths=true https://github.com/Nabilthahamid/omnibarta-tinytech-assistant.git omnibarta-project
 cd omnibarta-project
 
@@ -182,8 +195,9 @@ docker compose down             # stop; the runs stay in mlruns/
 
 `mlruns/` is in the repository. Every run has its settings, scores (per step where training has
 steps), reports, plots and model files. The run whose name starts with **FINAL** made the model in
-use. Large weight files (`model.pt`, `*.safetensors`) are not in Git because GitHub refuses files
-over 100 MB; they stay on the training computer, and training recreates them.
+use. Large weight files (`model.pt`, `*.safetensors`) are stored with Git LFS because GitHub refuses
+normal files over 100 MB. After a clone that skipped them, `git lfs pull --include="mlruns"` downloads
+those of the runs.
 
 | experiment | runs | what differs |
 |---|---|---|
@@ -289,8 +303,9 @@ tests/            automatic tests
 mlruns/           MLflow runs
 reports/          measured results
 screenshots/      app, Docker and MLflow
-docs/             model card and sheets for collecting real test data
-data/, models/    created by the scripts; not in Git
+docs/             model card, workflow diagrams and sheets for collecting real test data
+models/           trained models; large files are stored with Git LFS
+data/             created by the scripts; not in Git
 ```
 
 ## Data
